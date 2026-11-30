@@ -4,2566 +4,750 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>GAKI Connect | Opérateur Souverain · Infrastructure UEMOA · NexusWave</title>
-    <meta name="description" content="GAKI Connect — 1er opérateur d'infrastructures critiques multi-orbite GEO/LEO/L-Band à l'échelle UEMOA. Landing local intégral, cyberdéfense de grade militaire, 99,99% de disponibilité.">
+    <meta name="description" content="GAKI Connect — opérateur d'infrastructures critiques multi-orbite GEO/LEO/Bande L à l'échelle UEMOA. Landing local intégral, chiffrement AES-256, 99,99 % de disponibilité.">
+    <meta name="theme-color" content="#0C0817">
 
-    <!-- Favicon -->
     <link rel="icon" type="image/jpeg" href="images/logo.jpeg">
     <link rel="apple-touch-icon" href="images/logo.jpeg">
 
-    <!-- Open Graph -->
     <meta property="og:type"        content="website">
-    <meta property="og:title"       content="GAKI Connect | 1er Opérateur Souverain UEMOA">
-    <meta property="og:description" content="Infrastructure multi-orbite GEO/LEO/L-Band déployée sur les 8 États membres de l'UEMOA — 99,99% de disponibilité, landing local intégral, cyberdéfense de grade militaire.">
+    <meta property="og:title"       content="GAKI Connect | Opérateur Souverain UEMOA">
+    <meta property="og:description" content="Infrastructure multi-orbite GEO/LEO/Bande L sur les 8 États membres de l'UEMOA — 99,99 % de disponibilité, landing local intégral.">
     <meta property="og:image"       content="images/logo.jpeg">
     <meta property="og:locale"      content="fr_SN">
     <meta name="twitter:card"        content="summary">
-    <meta name="twitter:title"       content="GAKI Connect | 1er Opérateur Souverain UEMOA">
-    <meta name="twitter:description" content="Infrastructure souveraine multi-orbite GEO/LEO/L-Band · 8 États UEMOA · 99,99% disponibilité · Landing local intégral.">
+    <meta name="twitter:title"       content="GAKI Connect | Opérateur Souverain UEMOA">
+    <meta name="twitter:description" content="Infrastructure souveraine multi-orbite GEO/LEO/Bande L · 8 États UEMOA · 99,99 % de disponibilité · Landing local intégral.">
     <meta name="twitter:image"       content="images/logo.jpeg">
 
-    <!-- Tailwind -->
-    <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
-
-    <!-- Google Fonts -->
-    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700;800;900&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-    <!-- Font Awesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Sans:wght@400..700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer">
-
-    <!-- Shared CSS -->
-    <link rel="stylesheet" href="styles.css">
-
-    <style>
-    /* ============================================
-       GAKI CONNECT – PAGE STYLES (Dark High-Tech)
-    ============================================ */
-    :root {
-        --cx-bg:       #050D1F;
-        --cx-bg-mid:   #0A1830;
-        --cx-blue:     #0A6EFF;
-        --cx-blue-dim: #0A4BAA;
-        --cx-blue-glow: rgba(10,110,255,0.25);
-        --cx-gold:     #C12735;
-        --cx-gold-lt:  #E85D6A;
-        --cx-text:     rgba(255,255,255,0.90);
-        --cx-muted:    rgba(255,255,255,0.50);
-        --cx-border:   rgba(10,110,255,0.18);
-        --cx-card-bg:  rgba(10,110,255,0.04);
-    }
-
-    body { background: var(--cx-bg); color: var(--cx-text); }
-
-    /* ---- NAVBAR overrides for dark bg ---- */
-    .navbar { background: rgba(5,13,31,0.85); backdrop-filter: blur(16px); }
-    .navbar.scrolled { background: rgba(5,13,31,0.97); box-shadow: 0 2px 20px rgba(0,0,0,0.5); }
-    .nav-brand span { color: #fff; }
-    .navbar.scrolled .nav-brand span { color: #fff; }
-    .nav-link { color: rgba(255,255,255,0.8); }
-    .navbar.scrolled .nav-link { color: rgba(255,255,255,0.8); }
-    .nav-link:hover, .nav-link.active { color: var(--cx-blue) !important; background: rgba(10,110,255,0.1); }
-    .navbar.scrolled .nav-toggle span { background: #fff; }
-
-    /* ---- SUBNAV ---- */
-    .connect-subnav {
-        position: sticky;
-        top: var(--navbar-height);
-        z-index: 900;
-        background: rgba(5,13,31,0.96);
-        backdrop-filter: blur(16px);
-        border-bottom: 1px solid var(--cx-border);
-        overflow-x: auto;
-        scrollbar-width: none;
-    }
-    .connect-subnav::-webkit-scrollbar { display: none; }
-
-    .connect-subnav-container {
-        max-width: 1152px;
-        margin: 0 auto;
-        padding: 0 1.5rem;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.2rem;
-        white-space: nowrap;
-        height: 52px;
-    }
-
-    .connect-subnav-link {
-        display: inline-flex;
-        align-items: center;
-        padding: 0.35rem 0.9rem;
-        font-family: 'Montserrat', sans-serif;
-        font-size: 0.68rem;
-        font-weight: 700;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        color: rgba(255,255,255,0.38);
-        text-decoration: none;
-        border-radius: 50px;
-        border: 1px solid transparent;
-        transition: all 0.25s ease;
-    }
-
-    .connect-subnav-link:hover {
-        color: rgba(255,255,255,0.82);
-        background: rgba(10,110,255,0.09);
-        border-color: rgba(10,110,255,0.22);
-    }
-
-    .connect-subnav-link.active {
-        color: #fff;
-        background: rgba(10,110,255,0.18);
-        border-color: rgba(10,110,255,0.45);
-        box-shadow: 0 0 12px rgba(10,110,255,0.2);
-    }
-
-    /* ---- HERO ---- */
-    .connect-hero {
-        min-height: 100vh;
-        background: linear-gradient(135deg, #03080F 0%, #050D1F 50%, #071525 100%);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        text-align: center;
-        position: relative;
-        overflow: hidden;
-        padding: calc(var(--navbar-height) + 2rem) 1.5rem 6rem;
-    }
-
-    /* Animated orbit rings */
-    .hero-orbit {
-        position: absolute;
-        border-radius: 50%;
-        border: 1px solid rgba(10,110,255,0.10);
-        top: 50%;
-        left: 50%;
-        transform: translate(-50%,-50%);
-        animation: orbitSpin linear infinite;
-    }
-    .hero-orbit-1 { width: 600px; height: 600px; animation-duration: 60s; }
-    .hero-orbit-2 { width: 900px; height: 900px; border-color: rgba(10,110,255,0.06); animation-duration: 90s; animation-direction: reverse; }
-    .hero-orbit-3 { width: 1200px; height: 1200px; border-color: rgba(200,146,42,0.05); animation-duration: 120s; }
-
-    /* Satellite dot on orbit */
-    .hero-orbit::after {
-        content: '';
-        position: absolute;
-        top: -4px;
-        left: 50%;
-        width: 8px;
-        height: 8px;
-        border-radius: 50%;
-        background: var(--cx-blue);
-        box-shadow: 0 0 12px var(--cx-blue);
-        transform: translateX(-50%);
-    }
-    .hero-orbit-2::after { background: var(--cx-gold); box-shadow: 0 0 10px var(--cx-gold); width: 6px; height: 6px; top: -3px; }
-    .hero-orbit-3::after { display: none; }
-
-    @keyframes orbitSpin {
-        from { transform: translate(-50%,-50%) rotate(0deg); }
-        to   { transform: translate(-50%,-50%) rotate(360deg); }
-    }
-
-    .connect-hero-content {
-        position: relative;
-        z-index: 2;
-        max-width: 860px;
-    }
-
-    .connect-hero-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        background: rgba(10,110,255,0.12);
-        border: 1px solid rgba(10,110,255,0.3);
-        color: var(--cx-blue);
-        font-family: 'Montserrat', sans-serif;
-        font-size: 0.72rem;
-        font-weight: 700;
-        letter-spacing: 0.12em;
-        text-transform: uppercase;
-        padding: 0.5rem 1.25rem;
-        border-radius: 50px;
-        margin-bottom: 2rem;
-        animation: fadeUp 0.6s ease-out forwards;
-    }
-
-    .connect-hero h1 {
-        font-family: 'Montserrat', sans-serif;
-        font-weight: 900;
-        font-size: clamp(2.8rem, 7vw, 5.5rem);
-        color: #fff;
-        line-height: 1.05;
-        margin: 0 0 0.5rem;
-        letter-spacing: -0.02em;
-        animation: fadeUp 0.7s 0.1s ease-out both;
-    }
-
-    .connect-hero h1 span {
-        background: linear-gradient(135deg, var(--cx-blue), #4D9AFF);
-        -webkit-background-clip: text;
-        -webkit-text-fill-color: transparent;
-        background-clip: text;
-    }
-
-    .connect-hero-sub {
-        font-family: 'Montserrat', sans-serif;
-        font-size: clamp(1rem, 2.5vw, 1.4rem);
-        font-weight: 300;
-        color: rgba(255,255,255,0.65);
-        margin: 0 0 1.5rem;
-        animation: fadeUp 0.7s 0.2s ease-out both;
-        font-style: italic;
-    }
-
-    .connect-hero-desc {
-        font-size: 1rem;
-        color: rgba(255,255,255,0.6);
-        max-width: 640px;
-        margin: 0 auto 3rem;
-        line-height: 1.85;
-        animation: fadeUp 0.7s 0.3s ease-out both;
-    }
-
-    .connect-hero-btns {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 1rem;
-        justify-content: center;
-        animation: fadeUp 0.7s 0.4s ease-out both;
-    }
-
-    .btn-cx-primary {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.6rem;
-        background: linear-gradient(135deg, var(--cx-blue), var(--cx-blue-dim));
-        color: #fff;
-        font-family: 'Montserrat', sans-serif;
-        font-weight: 700;
-        font-size: 0.88rem;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        padding: 1rem 2rem;
-        border-radius: 50px;
-        text-decoration: none;
-        transition: all 0.35s ease;
-        box-shadow: 0 6px 24px var(--cx-blue-glow);
-    }
-    .btn-cx-primary:hover { transform: translateY(-3px); box-shadow: 0 12px 32px rgba(10,110,255,0.45); color: #fff; }
-
-    .btn-cx-secondary {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.6rem;
-        background: rgba(200,146,42,0.12);
-        border: 2px solid rgba(200,146,42,0.4);
-        color: var(--cx-gold-lt);
-        font-family: 'Montserrat', sans-serif;
-        font-weight: 700;
-        font-size: 0.88rem;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        padding: 1rem 2rem;
-        border-radius: 50px;
-        text-decoration: none;
-        transition: all 0.35s ease;
-    }
-    .btn-cx-secondary:hover { background: rgba(200,146,42,0.22); border-color: rgba(200,146,42,0.7); transform: translateY(-3px); color: var(--cx-gold-lt); }
-
-    .connect-hero-stats {
-        display: flex;
-        justify-content: center;
-        gap: 0;
-        margin-top: 3.5rem;
-        background: rgba(10,110,255,0.06);
-        border: 1px solid var(--cx-border);
-        border-radius: 60px;
-        padding: 0.75rem 2rem;
-        animation: fadeUp 0.7s 0.5s ease-out both;
-        width: fit-content;
-        margin-left: auto;
-        margin-right: auto;
-    }
-
-    .cx-stat-item {
-        text-align: center;
-        padding: 0 1.5rem;
-        border-right: 1px solid rgba(10,110,255,0.18);
-    }
-    .cx-stat-item:last-child { border-right: none; }
-
-    .cx-stat-num {
-        display: block;
-        font-family: 'Montserrat', sans-serif;
-        font-weight: 800;
-        font-size: 1.3rem;
-        color: var(--cx-blue);
-        line-height: 1.1;
-    }
-    .cx-stat-num.gold { color: var(--cx-gold-lt); }
-
-    .cx-stat-label {
-        display: block;
-        font-size: 0.62rem;
-        font-weight: 600;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        color: var(--cx-muted);
-        margin-top: 0.2rem;
-    }
-
-    /* ---- SECTIONS LAYOUT ---- */
-    .cx-section {
-        padding: 7rem 1.5rem;
-        position: relative;
-    }
-
-    .cx-section-alt {
-        background: rgba(10,110,255,0.02);
-        border-top: 1px solid var(--cx-border);
-        border-bottom: 1px solid var(--cx-border);
-    }
-
-    .cx-container {
-        max-width: 1152px;
-        margin: 0 auto;
-    }
-
-    .cx-section-badge {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.5rem;
-        background: rgba(10,110,255,0.10);
-        border: 1px solid rgba(10,110,255,0.25);
-        color: #4D9AFF;
-        font-size: 0.68rem;
-        font-weight: 700;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        padding: 0.4rem 1rem;
-        border-radius: 50px;
-        margin-bottom: 1.25rem;
-    }
-
-    .cx-section-badge.gold-badge {
-        background: rgba(200,146,42,0.10);
-        border-color: rgba(200,146,42,0.25);
-        color: var(--cx-gold-lt);
-    }
-
-    .cx-section h2 {
-        font-family: 'Montserrat', sans-serif;
-        font-weight: 800;
-        font-size: clamp(1.8rem, 4vw, 2.8rem);
-        color: #fff;
-        margin: 0 0 0.75rem;
-        letter-spacing: -0.02em;
-        text-transform: uppercase;
-        line-height: 1.15;
-    }
-
-    .cx-section h2 span { color: var(--cx-blue); }
-    .cx-section h2 .gold { color: var(--cx-gold-lt); }
-
-    .cx-divider {
-        width: 48px;
-        height: 3px;
-        background: linear-gradient(90deg, var(--cx-blue), rgba(10,110,255,0.2));
-        border-radius: 2px;
-        margin: 1.25rem 0 1.75rem;
-    }
-    .cx-divider.gold { background: linear-gradient(90deg, var(--cx-gold), var(--cx-gold-lt)); }
-
-    .cx-section-intro {
-        color: var(--cx-muted);
-        font-size: 1rem;
-        line-height: 1.8;
-        max-width: 620px;
-        margin-bottom: 3.5rem;
-    }
-
-    /* ---- VISION SECTION ---- */
-    .vision-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 4rem;
-        align-items: center;
-    }
-
-    .vision-text h3 {
-        font-family: 'Montserrat', sans-serif;
-        font-size: 1.5rem;
-        font-weight: 700;
-        color: #fff;
-        margin-bottom: 1.25rem;
-        border: none;
-        padding: 0;
-    }
-
-    .vision-text p {
-        color: var(--cx-muted);
-        font-size: 0.97rem;
-        line-height: 1.85;
-        margin-bottom: 1.5rem;
-    }
-
-    .vision-text strong { color: rgba(255,255,255,0.85); }
-
-    .vision-points {
-        list-style: none;
-        padding: 0;
-        margin: 0;
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
-    }
-
-    .vision-point {
-        display: flex;
-        align-items: flex-start;
-        gap: 1rem;
-        padding: 1.25rem 1.5rem;
-        background: var(--cx-card-bg);
-        border: 1px solid var(--cx-border);
-        border-radius: 14px;
-        transition: all 0.3s ease;
-    }
-
-    .vision-point:hover {
-        background: rgba(10,110,255,0.08);
-        border-color: rgba(10,110,255,0.35);
-        transform: translateX(6px);
-    }
-
-    .vision-point-icon {
-        width: 42px;
-        height: 42px;
-        border-radius: 10px;
-        background: linear-gradient(135deg, var(--cx-blue), var(--cx-blue-dim));
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1rem;
-        color: #fff;
-        flex-shrink: 0;
-        box-shadow: 0 4px 12px var(--cx-blue-glow);
-    }
-
-    .vision-point-text strong {
-        display: block;
-        color: #fff;
-        font-size: 0.9rem;
-        font-weight: 600;
-        margin-bottom: 0.25rem;
-    }
-
-    .vision-point-text span {
-        font-size: 0.82rem;
-        color: var(--cx-muted);
-        line-height: 1.5;
-    }
-
-    /* ---- MISSION CALLOUT ---- */
-    .mission-callout {
-        display: flex;
-        align-items: flex-start;
-        gap: 1.75rem;
-        background: linear-gradient(135deg, rgba(10,110,255,0.07), rgba(10,110,255,0.02));
-        border: 1px solid rgba(10,110,255,0.25);
-        border-left: 3px solid var(--cx-blue);
-        border-radius: 16px;
-        padding: 2rem 2.5rem;
-        margin-bottom: 2.5rem;
-    }
-    .mission-callout-icon {
-        width: 54px; height: 54px; border-radius: 14px;
-        background: linear-gradient(135deg, var(--cx-blue), var(--cx-blue-dim));
-        display: flex; align-items: center; justify-content: center;
-        font-size: 1.3rem; color: #fff; flex-shrink: 0;
-        box-shadow: 0 6px 22px var(--cx-blue-glow);
-    }
-    .mission-callout h3 {
-        font-family: 'Montserrat', sans-serif;
-        font-size: 1.05rem; font-weight: 700; color: #fff;
-        margin-bottom: 0.5rem; border: none; padding: 0;
-    }
-    .mission-callout p {
-        color: var(--cx-muted); font-size: 0.97rem;
-        line-height: 1.85; margin: 0;
-    }
-
-    /* ---- PILLARS ROW ---- */
-    .vision-points-row {
-        flex-direction: row;
-        gap: 1rem;
-        margin-bottom: 3.5rem;
-    }
-    .vision-points-row .vision-point {
-        flex: 1;
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 0.75rem;
-    }
-
-    /* ---- NEXUS METRICS STRIP ---- */
-    .nexus-strip {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 1px;
-        background: rgba(10,110,255,0.12);
-        border: 1px solid rgba(10,110,255,0.14);
-        border-radius: 16px;
-        overflow: hidden;
-        margin-bottom: 3.5rem;
-    }
-    .nexus-strip-item {
-        background: rgba(5,10,22,0.9);
-        padding: 1.4rem 1.25rem;
-        text-align: center;
-        transition: background 0.25s;
-    }
-    .nexus-strip-item:hover { background: rgba(10,110,255,0.07); }
-    .ns-value {
-        display: block;
-        font-family: 'Montserrat', sans-serif;
-        font-size: 1.65rem;
-        font-weight: 800;
-        color: var(--cx-blue);
-        letter-spacing: -0.02em;
-        line-height: 1;
-        margin-bottom: 0.4rem;
-    }
-    .ns-unit { font-size: 0.85rem; font-weight: 600; opacity: 0.7; }
-    .ns-label {
-        display: block;
-        font-size: 0.68rem;
-        font-weight: 700;
-        text-transform: uppercase;
-        letter-spacing: 0.07em;
-        color: var(--cx-muted);
-    }
-
-    /* ---- NEXUSWAVE SECTION ---- */
-    .nexus-layout {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 1.5rem;
-        align-items: stretch;
-    }
-
-    .nexus-specs {
-        display: contents;
-    }
-
-    .nexus-spec-card {
-        background: linear-gradient(135deg, rgba(10,110,255,0.08), rgba(10,110,255,0.02));
-        border: 1px solid rgba(10,110,255,0.22);
-        border-radius: 18px;
-        padding: 2rem 1.5rem;
-        display: flex;
-        flex-direction: column;
-        gap: 1rem;
-        align-items: flex-start;
-        transition: all 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
-        position: relative;
-        overflow: hidden;
-    }
-
-    .nexus-spec-card::before {
-        content: '';
-        position: absolute;
-        top: -50%;
-        right: -50%;
-        width: 200%;
-        height: 200%;
-        background: radial-gradient(circle, rgba(10,110,255,0.2) 0%, transparent 70%);
-        opacity: 0;
-        transition: opacity 0.3s ease;
-    }
-
-    .nexus-spec-card:hover::before { opacity: 1; }
-
-    .nexus-spec-card:hover {
-        background: linear-gradient(135deg, rgba(10,110,255,0.15), rgba(10,110,255,0.05));
-        border-color: rgba(10,110,255,0.45);
-        transform: translateY(-8px);
-        box-shadow: 0 20px 40px rgba(10,110,255,0.15);
-    }
-
-    .nexus-spec-icon {
-        width: 56px;
-        height: 56px;
-        border-radius: 14px;
-        background: linear-gradient(135deg, rgba(10,110,255,0.25), rgba(10,110,255,0.08));
-        border: 1px solid rgba(10,110,255,0.35);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.5rem;
-        color: #4D9AFF;
-        flex-shrink: 0;
-        box-shadow: 0 8px 20px rgba(10,110,255,0.2);
-        transition: all 0.3s ease;
-    }
-
-    .nexus-spec-card:hover .nexus-spec-icon {
-        transform: scale(1.1) rotate(-5deg);
-        box-shadow: 0 12px 32px rgba(10,110,255,0.3);
-    }
-
-    .nexus-spec-card h4 {
-        color: #fff;
-        font-size: 1rem;
-        font-weight: 700;
-        margin-bottom: 0.5rem;
-        border: none;
-        padding: 0;
-        line-height: 1.3;
-    }
-
-    .nexus-spec-card p {
-        color: rgba(255,255,255,0.65);
-        font-size: 0.85rem;
-        line-height: 1.7;
-        margin: 0;
-    }
-
-    /* ---- METRICS BAR (simplified) ---- */
-    .nexus-metrics-bar {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 1px;
-        background: rgba(10,110,255,0.12);
-        border: 1px solid rgba(10,110,255,0.18);
-        border-radius: 16px;
-        overflow: hidden;
-        margin: 2.5rem 0;
-    }
-
-    .nexus-metric-item {
-        background: rgba(5,10,22,0.95);
-        padding: 1.5rem 1.25rem;
-        text-align: center;
-        transition: all 0.25s ease;
-    }
-
-    .nexus-metric-item:hover {
-        background: rgba(10,110,255,0.08);
-    }
-
-    .nmb-value {
-        display: block;
-        font-family: 'Montserrat', sans-serif;
-        font-size: 1.8rem;
-        font-weight: 800;
-        color: var(--cx-blue);
-        line-height: 1;
-        margin-bottom: 0.3rem;
-    }
-
-    .nmb-unit {
-        font-size: 0.8rem;
-        font-weight: 600;
-        opacity: 0.7;
-    }
-
-    .nmb-label {
-        display: block;
-        font-size: 0.68rem;
-        font-weight: 700;
-        letter-spacing: 0.1em;
-        text-transform: uppercase;
-        color: var(--cx-muted);
-        margin-top: 0.3rem;
-    }
-
-    /* ---- SOUVERAINETE SECTION ---- */
-    .souv-metric-strip {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 1rem;
-        margin-bottom: 3rem;
-    }
-    .sms-item {
-        text-align: center;
-        padding: 1.1rem 0.75rem;
-        border: 1px solid rgba(193,39,53,0.18);
-        border-radius: 14px;
-        background: rgba(193,39,53,0.04);
-        transition: background 0.25s;
-    }
-    .sms-item:hover { background: rgba(193,39,53,0.08); }
-    .sms-value {
-        display: block;
-        font-family: 'Montserrat', sans-serif;
-        font-size: 1.45rem;
-        font-weight: 800;
-        color: var(--cx-gold-lt);
-        line-height: 1;
-        margin-bottom: 0.3rem;
-    }
-    .sms-label {
-        font-size: 0.65rem;
-        text-transform: uppercase;
-        letter-spacing: 0.07em;
-        color: var(--cx-muted);
-        font-weight: 700;
-    }
-
-    .souv-grid {
-        display: grid;
-        grid-template-columns: repeat(2, 1fr);
-        gap: 1.5rem;
-    }
-
-    .souv-card {
-        background: var(--cx-card-bg);
-        border: 1px solid var(--cx-border);
-        border-radius: 18px;
-        padding: 2rem 1.75rem;
-        transition: all 0.3s ease;
-        position: relative;
-        overflow: hidden;
-    }
-
-    .souv-card-num {
-        position: absolute;
-        top: 1.25rem; right: 1.5rem;
-        font-family: 'Montserrat', sans-serif;
-        font-size: 1.8rem;
-        font-weight: 900;
-        letter-spacing: -0.03em;
-        color: rgba(255,255,255,0.05);
-        line-height: 1;
-        user-select: none;
-    }
-
-    .souv-card.gold-accent {
-        border-color: rgba(193,39,53,0.18);
-    }
-    .souv-card.gold-accent .souv-card-icon {
-        background: rgba(193,39,53,0.1);
-        border-color: rgba(193,39,53,0.28);
-        color: var(--cx-gold-lt);
-    }
-    .souv-card.gold-accent::after {
-        background: linear-gradient(90deg, var(--cx-gold), transparent);
-    }
-    .souv-card.gold-accent:hover {
-        background: rgba(193,39,53,0.05);
-        border-color: rgba(193,39,53,0.35);
-    }
-
-    .souv-card::after {
-        content: '';
-        position: absolute;
-        bottom: 0; left: 0; right: 0;
-        height: 2px;
-        background: linear-gradient(90deg, var(--cx-blue), transparent);
-        transform: scaleX(0);
-        transform-origin: left;
-        transition: transform 0.4s ease;
-    }
-
-    .souv-card:hover::after { transform: scaleX(1); }
-
-    .souv-card:hover {
-        background: rgba(10,110,255,0.06);
-        border-color: rgba(10,110,255,0.32);
-        transform: translateY(-6px);
-        box-shadow: 0 16px 40px rgba(0,0,0,0.4);
-    }
-
-    .souv-card-icon {
-        width: 52px;
-        height: 52px;
-        border-radius: 13px;
-        background: rgba(10,110,255,0.12);
-        border: 1px solid rgba(10,110,255,0.25);
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        font-size: 1.2rem;
-        color: var(--cx-blue);
-        margin-bottom: 1.1rem;
-    }
-
-    .souv-card h4 {
-        color: #fff;
-        font-size: 1rem;
-        font-weight: 700;
-        margin-bottom: 0.65rem;
-        border: none;
-        padding: 0;
-    }
-
-    .souv-card p {
-        color: var(--cx-muted);
-        font-size: 0.85rem;
-        line-height: 1.7;
-        margin: 0;
-    }
-
-
-    /* ---- INSTITUTION SECTION ---- */
-    .institution-section-wrap { position: relative; overflow: hidden; }
-    .institution-section-wrap::before {
-        content: '';
-        position: absolute;
-        top: -180px; left: 50%;
-        width: 700px; height: 700px;
-        transform: translateX(-50%);
-        background: radial-gradient(circle, rgba(10,110,255,0.07) 0%, transparent 70%);
-        pointer-events: none;
-        z-index: 0;
-    }
-    .institution-section-wrap > .cx-container { position: relative; z-index: 1; }
-
-    .institution-layout {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 2.5rem;
-    }
-
-    .eligibility-module {
-        background: linear-gradient(160deg, rgba(14,28,62,0.95) 0%, rgba(8,16,40,0.98) 100%);
-        border: 1px solid rgba(10,110,255,0.22);
-        border-radius: 20px;
-        padding: 2.5rem;
-        position: relative;
-        overflow: hidden;
-        box-shadow: 0 8px 40px rgba(0,0,0,0.35);
-    }
-    .eligibility-module::before {
-        content: '';
-        position: absolute;
-        top: 0; left: 0; right: 0;
-        height: 3px;
-        background: linear-gradient(90deg, transparent, var(--cx-blue), rgba(77,154,255,0.6), var(--cx-blue), transparent);
-        border-radius: 20px 20px 0 0;
-    }
-    .eligibility-module::after {
-        content: '';
-        position: absolute;
-        top: 0; right: -60px;
-        width: 200px; height: 200px;
-        background: radial-gradient(circle, rgba(10,110,255,0.08) 0%, transparent 70%);
-        pointer-events: none;
-    }
-
-    .form-header {
-        display: flex;
-        align-items: flex-start;
-        gap: 1rem;
-        margin-bottom: 1.5rem;
-    }
-    .form-header-icon {
-        width: 44px; height: 44px; flex-shrink: 0;
-        background: linear-gradient(135deg, var(--cx-blue), var(--cx-blue-dim));
-        border-radius: 12px;
-        display: flex; align-items: center; justify-content: center;
-        font-size: 1rem; color: #fff;
-        box-shadow: 0 4px 16px var(--cx-blue-glow);
-    }
-    .form-header-text { flex: 1; }
-    .form-header-badge {
-        display: inline-flex; align-items: center; gap: 0.35rem;
-        background: rgba(10,110,255,0.12);
-        border: 1px solid rgba(10,110,255,0.25);
-        border-radius: 50px;
-        padding: 0.2rem 0.7rem;
-        font-size: 0.65rem;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: rgba(77,154,255,0.9);
-        margin-bottom: 0.45rem;
-    }
-
-    .eligibility-module h3 {
-        color: #fff;
-        font-family: 'Montserrat', sans-serif;
-        font-size: 1.1rem;
-        font-weight: 700;
-        margin-bottom: 0;
-        border: none;
-        padding: 0;
-        line-height: 1.35;
-    }
-
-    .eligibility-module > p {
-        color: var(--cx-muted);
-        font-size: 0.84rem;
-        margin-bottom: 1.75rem;
-        line-height: 1.65;
-    }
-
-    .elig-select {
-        width: 100%;
-        background: rgba(10,110,255,0.06);
-        border: 1px solid rgba(10,110,255,0.25);
-        border-radius: 12px;
-        padding: 0.9rem 1.1rem;
-        color: rgba(255,255,255,0.8);
-        font-family: 'Inter', sans-serif;
-        font-size: 0.9rem;
-        margin-bottom: 1rem;
-        outline: none;
-        transition: all 0.3s ease;
-        cursor: pointer;
-        appearance: none;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%234D9AFF' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
-        background-repeat: no-repeat;
-        background-position: right 1rem center;
-        padding-right: 2.5rem;
-    }
-
-    .elig-select:focus {
-        border-color: rgba(10,110,255,0.5);
-        box-shadow: 0 0 0 3px rgba(10,110,255,0.12);
-    }
-
-    .elig-select option { background: #0A1830; color: #fff; }
-
-    .elig-btn {
-        width: 100%;
-        background: linear-gradient(135deg, var(--cx-blue) 0%, var(--cx-blue-dim) 60%, rgba(10,80,200,0.85) 100%);
-        color: #fff;
-        font-family: 'Montserrat', sans-serif;
-        font-weight: 700;
-        font-size: 0.88rem;
-        letter-spacing: 0.07em;
-        text-transform: uppercase;
-        padding: 1rem 1.5rem;
-        border: none;
-        border-radius: 12px;
-        cursor: pointer;
-        transition: all 0.3s ease;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        gap: 0.55rem;
-        box-shadow: 0 4px 20px var(--cx-blue-glow), inset 0 1px 0 rgba(255,255,255,0.12);
-        position: relative;
-        overflow: hidden;
-    }
-    .elig-btn::before {
-        content: '';
-        position: absolute;
-        top: 0; left: -100%;
-        width: 100%; height: 100%;
-        background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1), transparent);
-        transition: left 0.5s ease;
-    }
-    .elig-btn:hover::before { left: 100%; }
-    .elig-btn:hover {
-        transform: translateY(-2px);
-        box-shadow: 0 8px 28px rgba(10,110,255,0.5), inset 0 1px 0 rgba(255,255,255,0.15);
-    }
-
-    .elig-result {
-        margin-top: 1.25rem;
-        padding: 1rem 1.25rem;
-        border-radius: 12px;
-        font-size: 0.87rem;
-        display: none;
-        border: 1px solid rgba(10,181,100,0.3);
-        background: rgba(10,181,100,0.08);
-        color: rgba(100,255,160,0.9);
-    }
-
-    .elig-result.show { display: flex; align-items: center; gap: 0.75rem; }
-    .elig-result.unavailable {
-        border-color: rgba(200,146,42,0.3);
-        background: rgba(200,146,42,0.08);
-        color: var(--cx-gold-lt);
-    }
-
-    .partner-cta-box {
-        background: linear-gradient(135deg, rgba(10,110,255,0.08), rgba(10,110,255,0.04));
-        border: 1px solid rgba(10,110,255,0.2);
-        border-radius: 20px;
-        padding: 2.5rem;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
-    }
-
-    .partner-cta-box h3 {
-        color: #fff;
-        font-family: 'Montserrat', sans-serif;
-        font-size: 1.25rem;
-        font-weight: 700;
-        margin-bottom: 0.75rem;
-        border: none;
-        padding: 0;
-    }
-
-    .partner-cta-box p {
-        color: var(--cx-muted);
-        font-size: 0.88rem;
-        line-height: 1.7;
-        margin-bottom: 2rem;
-    }
-
-    .btn-partner {
-        display: inline-flex;
-        align-items: center;
-        gap: 0.6rem;
-        background: linear-gradient(135deg, var(--cx-gold), var(--cx-gold-lt));
-        color: #0B0E14;
-        font-family: 'Montserrat', sans-serif;
-        font-weight: 700;
-        font-size: 0.88rem;
-        letter-spacing: 0.06em;
-        text-transform: uppercase;
-        padding: 1rem 2rem;
-        border-radius: 50px;
-        text-decoration: none;
-        transition: all 0.35s ease;
-        box-shadow: 0 6px 20px rgba(200,146,42,0.3);
-        width: fit-content;
-    }
-
-    .btn-partner:hover {
-        transform: translateY(-3px);
-        box-shadow: 0 12px 28px rgba(200,146,42,0.5);
-        color: #0B0E14;
-    }
-
-    /* ---- ZONE LEGEND ---- */
-    .zone-legend {
-        margin-top: 1.75rem;
-        padding-top: 1.25rem;
-        border-top: 1px solid var(--cx-border);
-        display: flex;
-        flex-direction: column;
-        gap: 0.6rem;
-    }
-    .zone-legend-item {
-        display: flex;
-        align-items: center;
-        gap: 0.6rem;
-        font-size: 0.78rem;
-        color: var(--cx-muted);
-    }
-    .zone-dot {
-        width: 9px; height: 9px;
-        border-radius: 50%;
-        flex-shrink: 0;
-    }
-    .zone-dot.covered { background: #10B981; box-shadow: 0 0 6px rgba(16,185,129,0.5); }
-    .zone-dot.soon    { background: var(--cx-gold-lt); box-shadow: 0 0 6px rgba(232,93,106,0.4); }
-
-    /* ---- CONTACT FORM B2B ---- */
-    .contact-form-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 1rem;
-    }
-    .cf-field { display: flex; flex-direction: column; gap: 0.45rem; }
-    .cf-field.cf-full { grid-column: 1 / -1; }
-    .cf-label {
-        font-family: 'Montserrat', sans-serif;
-        font-weight: 700; font-size: 0.7rem;
-        text-transform: uppercase; letter-spacing: 0.08em;
-        color: rgba(255,255,255,0.65);
-    }
-    .cf-input {
-        background: rgba(255,255,255,0.04);
-        border: 1px solid rgba(10,110,255,0.2);
-        border-radius: 10px;
-        padding: 0.8rem 1rem;
-        color: rgba(255,255,255,0.88);
-        font-family: 'Inter', sans-serif;
-        font-size: 0.87rem;
-        outline: none;
-        transition: border-color 0.2s, box-shadow 0.2s, background 0.2s;
-        width: 100%;
-    }
-    .cf-input::placeholder { color: rgba(255,255,255,0.22); }
-    .cf-input:hover { border-color: rgba(10,110,255,0.35); }
-    .cf-input:focus {
-        border-color: rgba(10,110,255,0.55);
-        background: rgba(10,110,255,0.06);
-        box-shadow: 0 0 0 3px rgba(10,110,255,0.1);
-    }
-    .cf-select {
-        appearance: none;
-        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%234D9AFF' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
-        background-repeat: no-repeat;
-        background-position: right 1rem center;
-        padding-right: 2.5rem;
-        cursor: pointer;
-    }
-    .cf-select option { background: #0A1830; color: #fff; }
-    .cf-textarea { resize: vertical; min-height: 100px; }
-    .cf-required { color: var(--cx-gold-lt); font-weight: 700; }
-    /* Feedback message */
-    .cf-form-msg {
-        padding: 0.9rem 1.1rem;
-        border-radius: 10px;
-        font-size: 0.84rem;
-        display: flex;
-        align-items: center;
-        gap: 0.6rem;
-        margin-top: 1rem;
-    }
-    .cf-form-msg.success {
-        background: rgba(16,185,129,0.08);
-        border: 1px solid rgba(16,185,129,0.3);
-        color: rgba(100,255,180,0.92);
-    }
-    .cf-form-msg.error {
-        background: rgba(239,68,68,0.07);
-        border: 1px solid rgba(239,68,68,0.28);
-        color: rgba(252,129,129,0.92);
-    }
-    /* Btn loading state */
-    .elig-btn:disabled { opacity: 0.65; cursor: not-allowed; transform: none !important; }
-    @media (max-width: 640px) {
-        .contact-form-grid { grid-template-columns: 1fr; }
-        .cf-field.cf-full { grid-column: 1; }
-    }
-
-    /* ---- PARTNER PANEL ---- */
-    .partner-panel {
-        background: linear-gradient(160deg, rgba(20,14,6,0.95) 0%, rgba(12,9,4,0.98) 100%);
-        border: 1px solid rgba(193,39,53,0.2);
-        border-radius: 20px;
-        padding: 2.5rem;
-        display: flex;
-        flex-direction: column;
-        position: relative;
-        overflow: hidden;
-        box-shadow: 0 8px 40px rgba(0,0,0,0.35);
-    }
-    .partner-panel::before {
-        content: '';
-        position: absolute;
-        top: 0; left: 0; right: 0;
-        height: 3px;
-        background: linear-gradient(90deg, transparent, var(--cx-gold), var(--cx-gold-lt), var(--cx-gold), transparent);
-        border-radius: 20px 20px 0 0;
-    }
-    .partner-panel::after {
-        content: '';
-        position: absolute;
-        top: 0; right: -60px;
-        width: 200px; height: 200px;
-        background: radial-gradient(circle, rgba(193,39,53,0.07) 0%, transparent 70%);
-        pointer-events: none;
-    }
-    .partner-panel > h3 {
-        color: #fff;
-        font-family: 'Montserrat', sans-serif;
-        font-size: 1.15rem;
-        font-weight: 700;
-        margin-bottom: 0.5rem;
-        border: none; padding: 0;
-    }
-    .partner-panel-badge {
-        display: inline-flex; align-items: center; gap: 0.35rem;
-        background: rgba(193,39,53,0.12);
-        border: 1px solid rgba(193,39,53,0.28);
-        border-radius: 50px;
-        padding: 0.2rem 0.7rem;
-        font-size: 0.65rem;
-        font-weight: 700;
-        letter-spacing: 0.08em;
-        text-transform: uppercase;
-        color: var(--cx-gold-lt);
-        margin-bottom: 0.75rem;
-    }
-    .partner-intro {
-        color: var(--cx-muted);
-        font-size: 0.84rem;
-        line-height: 1.65;
-        margin-bottom: 1.75rem;
-    }
-    .partner-types {
-        display: flex;
-        flex-direction: column;
-        gap: 0.75rem;
-        flex: 1;
-        margin-bottom: 2rem;
-    }
-    .partner-type-card {
-        display: flex;
-        align-items: flex-start;
-        gap: 1rem;
-        background: rgba(255,255,255,0.025);
-        border: 1px solid rgba(193,39,53,0.12);
-        border-radius: 14px;
-        padding: 1rem 1.2rem;
-        transition: border-color 0.3s, background 0.3s, transform 0.3s;
-    }
-    .partner-type-card:hover {
-        background: rgba(193,39,53,0.06);
-        border-color: rgba(193,39,53,0.28);
-        transform: translateX(4px);
-    }
-    .pt-icon {
-        width: 40px; height: 40px;
-        border-radius: 10px;
-        display: flex; align-items: center; justify-content: center;
-        flex-shrink: 0;
-        font-size: 0.95rem;
-        color: #fff;
-    }
-    .pt-icon.pi-etat {
-        background: linear-gradient(135deg, var(--cx-blue), var(--cx-blue-dim));
-        box-shadow: 0 4px 12px var(--cx-blue-glow);
-    }
-    .pt-icon.pi-defense {
-        background: linear-gradient(135deg, #C12735, #8B1E28);
-        box-shadow: 0 4px 12px rgba(193,39,53,0.35);
-    }
-    .pt-icon.pi-industry {
-        background: linear-gradient(135deg, #C8922A, #8B6319);
-        box-shadow: 0 4px 12px rgba(200,146,42,0.35);
-    }
-    .partner-type-card strong {
-        display: block;
-        color: rgba(255,255,255,0.92);
-        font-family: 'Montserrat', sans-serif;
-        font-size: 0.87rem;
-        font-weight: 700;
-        margin-bottom: 0.2rem;
-    }
-    .partner-type-card span {
-        color: var(--cx-muted);
-        font-size: 0.77rem;
-        line-height: 1.55;
-    }
-
-    /* ---- FOOTER overrides ---- */
-    .footer-main { background: #030810; }
-    .footer-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 2.5rem;
-        margin-bottom: 3.5rem;
-    }
-
-    /* ---- HERO DOT GRID ---- */
-    .hero-grid {
-        position: absolute; inset: 0; z-index: 0; pointer-events: none;
-        background-image: radial-gradient(circle, rgba(10,110,255,0.2) 1px, transparent 1px);
-        background-size: 44px 44px;
-        -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 30%, transparent 100%);
-        mask-image: radial-gradient(ellipse 80% 70% at 50% 50%, black 30%, transparent 100%);
-    }
-
-    /* ---- COMMENT ÇA MARCHE ---- */
-    .steps-wrap { margin-top: 3.5rem; }
-    .steps-label {
-        text-align: center;
-        font-size: 0.72rem;
-        font-weight: 700;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: var(--cx-blue);
-        margin-bottom: 2rem;
-    }
-    .steps-grid {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 1.5rem;
-        position: relative;
-    }
-    .steps-grid::before {
-        content: '';
-        position: absolute;
-        top: 31px; left: calc(16.67% + 20px); right: calc(16.67% + 20px);
-        height: 1px;
-        background: linear-gradient(90deg, var(--cx-blue), rgba(10,110,255,0.2), var(--cx-blue));
-    }
-    .step-card { text-align: center; position: relative; z-index: 1; }
-    .step-num {
-        width: 62px; height: 62px; border-radius: 50%;
-        background: var(--cx-bg);
-        border: 2px solid var(--cx-blue);
-        display: flex; align-items: center; justify-content: center;
-        font-family: 'Montserrat', sans-serif;
-        font-size: 1.3rem; font-weight: 800; color: var(--cx-blue);
-        margin: 0 auto 1.25rem;
-        box-shadow: 0 0 20px rgba(10,110,255,0.25);
-    }
-    .step-card h4 {
-        color: #fff; font-family: 'Montserrat', sans-serif;
-        font-weight: 700; font-size: 0.92rem;
-        margin-bottom: 0.45rem; border: none; padding: 0;
-    }
-    .step-card p { color: var(--cx-muted); font-size: 0.81rem; line-height: 1.6; margin: 0; }
-
-    /* ---- ROADMAP ---- */
-    .roadmap-timeline { position: relative; margin-top: 3rem; padding: 0 1rem; }
-    .roadmap-spine {
-        position: absolute; left: 50%; top: 0; bottom: 0;
-        width: 2px;
-        background: linear-gradient(180deg, var(--cx-blue) 0%, rgba(10,110,255,0.15) 100%);
-        transform: translateX(-50%);
-    }
-    .roadmap-phase {
-        display: grid;
-        grid-template-columns: 1fr 64px 1fr;
-        gap: 0; align-items: start;
-        margin-bottom: 3rem; position: relative;
-    }
-    .roadmap-phase:last-child { margin-bottom: 0; }
-    .rp-left { padding-right: 1.75rem; text-align: right; }
-    .rp-right { padding-left: 1.75rem; }
-    .rp-center { display: flex; align-items: flex-start; justify-content: center; padding-top: 0.25rem; }
-    .rp-dot {
-        width: 48px; height: 48px; border-radius: 50%;
-        background: var(--cx-bg);
-        border: 2px solid var(--cx-blue);
-        display: flex; align-items: center; justify-content: center;
-        font-family: 'Montserrat', sans-serif;
-        font-size: 0.82rem; font-weight: 800; color: var(--cx-blue);
-        position: relative; z-index: 2;
-        box-shadow: 0 0 18px rgba(10,110,255,0.3);
-        flex-shrink: 0;
-    }
-    .rp-dot.active { background: var(--cx-blue); color: #fff; box-shadow: 0 0 30px rgba(10,110,255,0.6); }
-    .rp-card {
-        background: var(--cx-card-bg);
-        border: 1px solid var(--cx-border);
-        border-radius: 16px; padding: 1.5rem;
-    }
-    .rp-card.active {
-        border-color: rgba(10,110,255,0.38);
-        background: rgba(10,110,255,0.07);
-        box-shadow: 0 8px 32px rgba(10,110,255,0.12);
-    }
-    .rp-tag {
-        display: inline-block; font-size: 0.63rem; font-weight: 700;
-        letter-spacing: 0.12em; text-transform: uppercase;
-        padding: 0.2rem 0.7rem; border-radius: 50px; margin-bottom: 0.65rem;
-    }
-    .tag-go { background: rgba(10,181,100,0.15); color: rgba(100,255,160,0.9); border: 1px solid rgba(10,181,100,0.3); }
-    .tag-next { background: rgba(10,110,255,0.12); color: var(--cx-blue); border: 1px solid rgba(10,110,255,0.25); }
-    .tag-future { background: rgba(255,255,255,0.04); color: rgba(255,255,255,0.35); border: 1px solid rgba(255,255,255,0.08); }
-    .rp-year {
-        font-family: 'Montserrat', sans-serif; font-size: 1.5rem; font-weight: 800;
-        color: var(--cx-blue); line-height: 1; margin-bottom: 0.35rem;
-    }
-    .rp-card h3 {
-        color: #fff; font-family: 'Montserrat', sans-serif;
-        font-size: 0.97rem; font-weight: 700;
-        margin-bottom: 0.75rem; border: none; padding: 0;
-    }
-    .rp-card ul { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.35rem; }
-    .rp-card ul li {
-        color: var(--cx-muted); font-size: 0.81rem; line-height: 1.5;
-        display: flex; align-items: flex-start; gap: 0.5rem;
-    }
-    .rp-card ul li i { color: var(--cx-blue); font-size: 0.6rem; margin-top: 0.38rem; flex-shrink: 0; }
-    .rp-card.active ul li i { color: rgba(100,255,160,0.8); }
-
-    /* ---- TABLEAU COMPARATIF ---- */
-    .comparison-wrap { margin-top: 2.5rem; overflow-x: auto; }
-    table.cx-table {
-        width: 100%; border-collapse: separate; border-spacing: 0;
-        min-width: 560px;
-    }
-    .cx-table th {
-        padding: 1.1rem 1.4rem;
-        font-family: 'Montserrat', sans-serif;
-        font-size: 0.78rem; font-weight: 700; letter-spacing: 0.08em;
-        text-transform: uppercase;
-        border-bottom: 1px solid rgba(255,255,255,0.07);
-    }
-    .cx-table th:first-child { text-align: left; color: rgba(255,255,255,0.3); width: 38%; }
-    .cx-table .th-classic { color: rgba(255,255,255,0.35); text-align: center; }
-    .cx-table .th-gaki {
-        color: var(--cx-blue); text-align: center;
-        background: rgba(10,110,255,0.07);
-        border-left: 1px solid rgba(10,110,255,0.2);
-        border-right: 1px solid rgba(10,110,255,0.2);
-        border-radius: 12px 12px 0 0;
-    }
-    .cx-table td {
-        padding: 0.95rem 1.4rem;
-        border-bottom: 1px solid rgba(255,255,255,0.04);
-        font-size: 0.86rem;
-    }
-    .cx-table td:first-child { color: rgba(255,255,255,0.6); text-align: left; }
-    .cx-table .td-classic { color: rgba(255,255,255,0.28); text-align: center; }
-    .cx-table .td-gaki {
-        background: rgba(10,110,255,0.05); font-weight: 600; color: #fff;
-        border-left: 1px solid rgba(10,110,255,0.15); border-right: 1px solid rgba(10,110,255,0.15);
-        text-align: center;
-    }
-    .cx-table tbody tr:last-child td.td-gaki {
-        border-bottom: 1px solid rgba(10,110,255,0.2); border-radius: 0 0 12px 12px;
-    }
-    .ico-ok { color: rgba(100,255,160,0.9); }
-    .ico-no { color: rgba(255,80,80,0.6); }
-
-    /* ---- FAQ ---- */
-    .faq-grid { display: flex; flex-direction: column; gap: 0.65rem; margin-top: 2.5rem; }
-    .faq-item {
-        background: var(--cx-card-bg);
-        border: 1px solid var(--cx-border);
-        border-radius: 14px; overflow: hidden;
-        transition: border-color 0.3s;
-    }
-    .faq-item.open { border-color: rgba(10,110,255,0.38); }
-    .faq-q {
-        width: 100%; background: none; border: none;
-        padding: 1.2rem 1.4rem;
-        display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-        cursor: pointer; text-align: left;
-        color: #fff; font-family: 'Inter', sans-serif;
-        font-size: 0.9rem; font-weight: 600; line-height: 1.4;
-    }
-    .faq-q:hover { color: var(--cx-blue); }
-    .faq-ico {
-        width: 26px; height: 26px; border-radius: 50%;
-        background: rgba(10,110,255,0.1); border: 1px solid rgba(10,110,255,0.2);
-        display: flex; align-items: center; justify-content: center;
-        font-size: 0.68rem; color: var(--cx-blue); flex-shrink: 0;
-        transition: transform 0.3s, background 0.3s;
-    }
-    .faq-item.open .faq-ico { transform: rotate(45deg); background: var(--cx-blue); color: #fff; }
-    .faq-a {
-        max-height: 0; overflow: hidden;
-        transition: max-height 0.4s ease, padding 0.3s;
-        padding: 0 1.4rem;
-    }
-    .faq-a p {
-        color: var(--cx-muted); font-size: 0.85rem; line-height: 1.75;
-        padding: 0.75rem 0 1.25rem;
-        border-top: 1px solid rgba(255,255,255,0.05); margin: 0;
-    }
-    .faq-item.open .faq-a { max-height: 300px; }
-
-    /* ---- CITY ANIMATION ---- */
-    .city-group { opacity: 0; transition: opacity 0.6s ease; }
-    .map-active .city-group-1 { opacity: 1; transition-delay: 0.3s; }
-    .map-active .city-group-2 { opacity: 1; transition-delay: 0.7s; }
-    .map-active .city-group-3 { opacity: 1; transition-delay: 1.1s; }
-    .map-active .city-group-4 { opacity: 1; transition-delay: 1.5s; }
-    .map-active .city-group-5 { opacity: 1; transition-delay: 1.9s; }
-    .map-active .city-group-dakar { opacity: 1; transition-delay: 0.1s; }
-    .map-active .map-connection { opacity: 1; }
-    .map-connection { opacity: 0; transition: opacity 0.5s ease; }
-
-    /* ---- ECOSYSTEM / PARTENAIRES ---- */
-    .partner-logos-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1.5rem;
-        margin-bottom: 3rem;
-    }
-    .partner-logo-card {
-        background: rgba(255,255,255,0.04);
-        border: 1px solid rgba(255,255,255,0.1);
-        border-radius: 16px;
-        padding: 2rem 1.5rem;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-        justify-content: center;
-        gap: 1rem;
-        transition: all 0.3s ease;
-        min-height: 160px;
-    }
-    .partner-logo-card:hover {
-        background: rgba(255,255,255,0.07);
-        border-color: rgba(10,110,255,0.3);
-        transform: translateY(-4px);
-        box-shadow: 0 10px 30px rgba(0,0,0,0.3);
-    }
-    .partner-logo-card img {
-        max-height: 70px;
-        max-width: 100%;
-        object-fit: contain;
-        border-radius: 8px;
-    }
-    .partner-logo-card span {
-        font-size: 0.72rem;
-        font-family: 'Montserrat', sans-serif;
-        font-weight: 600;
-        letter-spacing: .05em;
-        text-transform: uppercase;
-        color: var(--cx-muted);
-        text-align: center;
-    }
-    .partner-brands {
-        display: flex; align-items: center; gap: 0.45rem;
-        flex-wrap: wrap; justify-content: center; margin-bottom: 0.25rem;
-    }
-    .brand-pill {
-        font-family: 'Montserrat', sans-serif;
-        font-weight: 800; font-size: 0.68rem;
-        letter-spacing: 0.1em; text-transform: uppercase;
-        padding: 0.28rem 0.75rem; border-radius: 6px;
-    }
-    .brand-sep { color: var(--cx-muted); font-weight: 700; font-size: 0.75rem; }
-    .brand-viasat  { background: rgba(0,120,200,0.18); color: #5BBFFF; border: 1px solid rgba(0,120,200,0.4); }
-    .brand-inmarsat{ background: rgba(0,60,150,0.18); color: #88CCFF; border: 1px solid rgba(0,60,150,0.35); }
-    .brand-cosama  { background: rgba(20,70,160,0.18); color: #70B0EE; border: 1px solid rgba(20,70,160,0.35); }
-    .brand-gaki    { background: rgba(193,39,53,0.15); color: var(--cx-gold-lt); border: 1px solid rgba(193,39,53,0.35); }
-    .brand-uemoa   { background: rgba(10,110,255,0.12); color: var(--cx-blue); border: 1px solid rgba(10,110,255,0.3); }
-    .partner-card-icon { font-size: 1.7rem; color: var(--cx-blue); opacity: 0.75; }
-    .partner-card-desc {
-        font-size: 0.71rem; color: var(--cx-muted);
-        text-align: center; line-height: 1.55; margin: 0;
-    }
-
-    /* ---- UEMOA Coverage Visual ---- */
-    .uemoa-coverage-visual {
-        background: rgba(10,110,255,0.03);
-        border: 1px solid rgba(10,110,255,0.14);
-        border-radius: 24px;
-        padding: 2.25rem 2rem;
-        margin-bottom: 2.5rem;
-        position: relative; overflow: hidden;
-    }
-    .uemoa-coverage-visual::before {
-        content: ''; position: absolute;
-        top: -80px; right: -80px;
-        width: 320px; height: 320px;
-        background: radial-gradient(circle, rgba(10,110,255,0.07), transparent 70%);
-        pointer-events: none;
-    }
-    .uemoa-visual-header {
-        display: flex; align-items: center; gap: 1rem;
-        margin-bottom: 1.75rem; padding-bottom: 1.25rem;
-        border-bottom: 1px solid rgba(10,110,255,0.12);
-    }
-    .uemoa-sat-icon {
-        width: 46px; height: 46px; border-radius: 12px;
-        background: linear-gradient(135deg, var(--cx-blue), var(--cx-blue-dim));
-        display: flex; align-items: center; justify-content: center;
-        font-size: 1.2rem; color: #fff; flex-shrink: 0;
-        box-shadow: 0 4px 14px var(--cx-blue-glow);
-    }
-    .uemoa-visual-header-text strong {
-        display: block;
-        font-family: 'Montserrat', sans-serif;
-        font-weight: 800; font-size: 0.88rem;
-        text-transform: uppercase; letter-spacing: 0.1em; color: #fff;
-    }
-    .uemoa-visual-header-text span {
-        font-size: 0.75rem; color: var(--cx-blue);
-        font-family: 'Montserrat', sans-serif; font-weight: 600;
-    }
-    .uemoa-countries-grid {
-        display: grid;
-        grid-template-columns: repeat(4, 1fr);
-        gap: 0.85rem; margin-bottom: 1.5rem;
-    }
-    .uemoa-country-card {
-        background: rgba(255,255,255,0.03);
-        border: 1px solid rgba(10,110,255,0.14);
-        border-radius: 12px; padding: 0.9rem 0.6rem;
-        display: flex; flex-direction: column;
-        align-items: center; gap: 0.35rem;
-        transition: all 0.3s ease;
-    }
-    .uemoa-country-card:hover {
-        background: rgba(10,110,255,0.08);
-        border-color: rgba(10,110,255,0.35);
-        transform: translateY(-2px);
-    }
-    .uemoa-country-card.country-hub {
-        background: rgba(10,110,255,0.1);
-        border-color: rgba(10,110,255,0.4);
-        border-width: 2px;
-    }
-    .country-flag { font-size: 1.7rem; line-height: 1; }
-    .country-name {
-        font-family: 'Montserrat', sans-serif;
-        font-weight: 600; font-size: 0.67rem;
-        text-align: center; color: rgba(255,255,255,0.82);
-    }
-    .country-badge {
-        font-size: 0.55rem; font-family: 'Montserrat', sans-serif;
-        font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em;
-        color: var(--cx-blue); background: rgba(10,110,255,0.15);
-        padding: 0.18rem 0.55rem; border-radius: 50px;
-    }
-    .uemoa-map-img {
-        width: 100%; height: auto; display: block;
-        border-radius: 16px; margin-bottom: 1.25rem;
-        box-shadow: 0 0 40px rgba(10,110,255,0.15), 0 16px 40px rgba(0,0,0,0.4);
-    }
-    .uemoa-coverage-footer {
-        text-align: center; font-size: 0.72rem; color: var(--cx-muted);
-        font-family: 'Montserrat', sans-serif; letter-spacing: 0.07em;
-        text-transform: uppercase; padding-top: 1.1rem;
-        border-top: 1px solid rgba(10,110,255,0.1);
-    }
-    .uemoa-coverage-footer i { color: var(--cx-blue); margin-right: 0.4rem; }
-    @media (max-width: 640px) {
-        .uemoa-countries-grid { grid-template-columns: repeat(2, 1fr); }
-    }
-    .coverage-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 1.5rem;
-        margin-bottom: 3rem;
-    }
-    .coverage-card {
-        background: var(--cx-card-bg);
-        border: 1px solid var(--cx-border);
-        border-radius: 16px;
-        padding: 2rem;
-    }
-    .coverage-card-header {
-        display: flex;
-        align-items: center;
-        gap: 0.75rem;
-        margin-bottom: 1.25rem;
-    }
-    .coverage-card-icon {
-        width: 46px; height: 46px;
-        border-radius: 12px;
-        background: linear-gradient(135deg, var(--cx-blue), var(--cx-blue-dim));
-        display: flex; align-items: center; justify-content: center;
-        font-size: 1.1rem; color: #fff; flex-shrink: 0;
-        box-shadow: 0 4px 14px var(--cx-blue-glow);
-    }
-    .coverage-card h4 {
-        font-family: 'Montserrat', sans-serif;
-        font-size: 1rem; font-weight: 700; color: #fff;
-        border: none; padding: 0; margin: 0;
-    }
-    .coverage-card ul {
-        list-style: none; padding: 0; margin: 0;
-        display: flex; flex-direction: column; gap: 0.5rem;
-    }
-    .coverage-card li {
-        display: flex; align-items: center; gap: 0.6rem;
-        font-size: 0.85rem; color: var(--cx-muted);
-    }
-    .coverage-card li i { color: var(--cx-blue); font-size: 0.5rem; }
-    .accred-strip {
-        display: flex;
-        gap: 1rem;
-        justify-content: center;
-        flex-wrap: wrap;
-    }
-    .accred-item {
-        display: flex; align-items: center; gap: 0.75rem;
-        background: rgba(193,39,53,0.08);
-        border: 1px solid rgba(193,39,53,0.25);
-        border-radius: 12px;
-        padding: 0.9rem 1.5rem;
-    }
-    .accred-item i { color: var(--cx-gold); font-size: 1.1rem; }
-    .accred-item div strong {
-        display: block; color: #fff;
-        font-family: 'Montserrat', sans-serif;
-        font-size: 0.82rem; font-weight: 700;
-    }
-    .accred-item div span {
-        font-size: 0.75rem; color: var(--cx-muted);
-    }
-
-    /* ---- POLES D'INTERVENTION ---- */
-    .poles-section-label {
-        display: flex; align-items: center; justify-content: center;
-        gap: 0.6rem; margin-bottom: 2rem;
-    }
-    .poles-section-label::before, .poles-section-label::after {
-        content: ''; flex: 1; max-width: 80px;
-        height: 1px;
-        background: linear-gradient(90deg, transparent, rgba(10,110,255,0.3));
-    }
-    .poles-section-label::after {
-        background: linear-gradient(90deg, rgba(10,110,255,0.3), transparent);
-    }
-
-    .poles-grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 1.5rem;
-        margin-top: 0;
-    }
-    .pole-card {
-        background: var(--cx-card-bg);
-        border: 1px solid var(--cx-border);
-        border-radius: 18px;
-        padding: 2rem 1.75rem;
-        transition: all 0.3s ease;
-        position: relative;
-        overflow: hidden;
-    }
-    .pole-card::after {
-        content: '';
-        position: absolute;
-        bottom: 0; left: 0; right: 0;
-        height: 2px;
-        opacity: 0;
-        transition: opacity 0.3s;
-    }
-    .pole-card:nth-child(1)::after { background: linear-gradient(90deg, transparent, var(--cx-blue), transparent); }
-    .pole-card:nth-child(2)::after { background: linear-gradient(90deg, transparent, #C12735, transparent); }
-    .pole-card:nth-child(3)::after { background: linear-gradient(90deg, transparent, #C8922A, transparent); }
-    .pole-card:hover::after { opacity: 1; }
-    .pole-card:nth-child(1):hover { background: rgba(10,110,255,0.06); border-color: rgba(10,110,255,0.35); transform: translateY(-5px); }
-    .pole-card:nth-child(2):hover { background: rgba(193,39,53,0.06); border-color: rgba(193,39,53,0.3); transform: translateY(-5px); }
-    .pole-card:nth-child(3):hover { background: rgba(200,146,42,0.06); border-color: rgba(200,146,42,0.3); transform: translateY(-5px); }
-
-    .pole-card-icon {
-        width: 48px; height: 48px; border-radius: 13px;
-        display: flex; align-items: center; justify-content: center;
-        font-size: 1.1rem; color: #fff; margin-bottom: 1.25rem;
-    }
-    .pole-card:nth-child(1) .pole-card-icon {
-        background: linear-gradient(135deg, var(--cx-blue), var(--cx-blue-dim));
-        box-shadow: 0 4px 16px var(--cx-blue-glow);
-    }
-    .pole-card:nth-child(2) .pole-card-icon {
-        background: linear-gradient(135deg, #C12735, #8B1E28);
-        box-shadow: 0 4px 16px rgba(193,39,53,0.4);
-    }
-    .pole-card:nth-child(3) .pole-card-icon {
-        background: linear-gradient(135deg, #C8922A, #8B6319);
-        box-shadow: 0 4px 16px rgba(200,146,42,0.4);
-    }
-    .pole-card h4 {
-        font-family: 'Montserrat', sans-serif;
-        font-size: 0.93rem; font-weight: 700; color: #fff;
-        margin-bottom: 0.65rem; border: none; padding: 0;
-    }
-    .pole-card p {
-        font-size: 0.82rem; color: var(--cx-muted); line-height: 1.68; margin: 0;
-    }
-    .btn-cx-strategic {
-        display: inline-flex; align-items: center; gap: 0.6rem;
-        background: linear-gradient(135deg, var(--cx-gold), var(--cx-gold-lt));
-        color: #fff; font-family: 'Montserrat', sans-serif;
-        font-size: 0.82rem; font-weight: 700; letter-spacing: .06em;
-        text-transform: uppercase; padding: 0.9rem 2rem;
-        border-radius: 50px; text-decoration: none;
-        margin-top: 2.5rem;
-        box-shadow: 0 6px 24px rgba(193,39,53,0.35);
-        transition: all 0.3s ease;
-    }
-    .btn-cx-strategic:hover { transform: translateY(-3px); box-shadow: 0 10px 30px rgba(193,39,53,0.5); }
-
-    /* ---- COMPARE ROWS (new) ---- */
-    .compare-rows { display: flex; flex-direction: column; gap: 0; margin-top: 0; }
-    .compare-row {
-        display: grid;
-        grid-template-columns: 1fr 1fr 1fr;
-        gap: 0;
-        border-bottom: 1px solid var(--cx-border);
-    }
-    .compare-row:first-child { border-top: 1px solid var(--cx-border); }
-    .compare-row.compare-header { background: rgba(10,110,255,0.06); }
-    .compare-cell {
-        padding: 1.1rem 1.5rem;
-        font-size: 0.85rem;
-        color: var(--cx-muted);
-        line-height: 1.55;
-        border-right: 1px solid var(--cx-border);
-        display: flex; align-items: center; gap: 0.5rem;
-    }
-    .compare-cell:last-child { border-right: none; }
-    .compare-cell.cell-label {
-        font-family: 'Montserrat', sans-serif;
-        font-weight: 700; font-size: 0.8rem;
-        color: rgba(255,255,255,0.75); text-transform: uppercase;
-        letter-spacing: .04em;
-    }
-    .compare-cell.cell-classic { color: rgba(255,255,255,0.4); }
-    .compare-cell.cell-gaki { color: rgba(255,255,255,0.88); }
-    .compare-cell.cell-gaki i.ico-ok { color: var(--cx-blue); margin-right: 0.25rem; }
-    .compare-cell.cell-classic i.ico-no { color: rgba(255,80,80,0.7); margin-right: 0.25rem; }
-    .compare-header .compare-cell {
-        font-family: 'Montserrat', sans-serif; font-weight: 800;
-        font-size: 0.78rem; letter-spacing: .08em; text-transform: uppercase;
-    }
-    .compare-header .compare-cell.cell-gaki { color: var(--cx-blue); }
-    .compare-header .compare-cell.cell-classic { color: rgba(255,255,255,0.4); }
-
-    /* ---- RESPONSIVE NEW SECTIONS ---- */
-    @media (max-width: 768px) {
-        .steps-grid { grid-template-columns: 1fr 1fr; }
-        .steps-grid::before { display: none; }
-        .partner-logos-grid { grid-template-columns: 1fr 1fr; }
-        .coverage-grid { grid-template-columns: 1fr; }
-        .poles-grid { grid-template-columns: 1fr; }
-        .compare-row { grid-template-columns: 1fr; }
-        .compare-header { display: none; }
-        .compare-cell { border-right: none; border-bottom: 1px solid var(--cx-border); }
-        .compare-cell.cell-label { background: rgba(10,110,255,0.06); font-size:0.72rem; }
-        .roadmap-phase { grid-template-columns: 1fr; gap: 1rem; }
-        .roadmap-spine, .rp-center { display: none; }
-        .rp-left { text-align: left; padding-right: 0; }
-        .rp-right { padding-left: 0; }
-    }
-
-    /* ---- ANIMATIONS ---- */
-    @keyframes fadeUp {
-        from { opacity: 0; transform: translateY(24px); }
-        to   { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ---- RESPONSIVE ---- */
-    @media (max-width: 1024px) {
-        .nexus-layout { grid-template-columns: repeat(2, 1fr); }
-    }
-
-    @media (max-width: 900px) {
-        .vision-grid, .institution-layout { grid-template-columns: 1fr; gap: 2.5rem; }
-        .vision-points-row { flex-direction: column; }
-        .mission-callout { flex-direction: column; gap: 1rem; padding: 1.5rem; }
-        .souv-grid { grid-template-columns: 1fr 1fr; }
-        .nexus-layout { grid-template-columns: repeat(2, 1fr); }
-        .nexus-strip { grid-template-columns: repeat(2, 1fr); }
-        .souv-metric-strip { grid-template-columns: repeat(2, 1fr); }
-        .cx-section { padding: 4.5rem 1.25rem; }
-        .connect-hero-stats { flex-wrap: wrap; border-radius: 16px; padding: 0.75rem 1.25rem; }
-        .cx-stat-item { border-right: none; border-bottom: 1px solid rgba(10,110,255,0.15); padding: 0.6rem 1rem; width: 50%; }
-        .cx-stat-item:nth-child(odd) { border-right: 1px solid rgba(10,110,255,0.15); }
-        .cx-stat-item:last-child, .cx-stat-item:nth-last-child(2):nth-child(odd) { border-bottom: none; }
-        .footer-grid { grid-template-columns: 1fr 1fr; }
-    }
-
-    @media (max-width: 640px) {
-        .nexus-layout { grid-template-columns: 1fr; }
-        .nexus-strip, .souv-metric-strip { grid-template-columns: repeat(2, 1fr); }
-        .souv-grid { grid-template-columns: 1fr; }
-        .connect-subnav-container { justify-content: flex-start; padding: 0 1rem; }
-        .connect-subnav-link { padding: 0.3rem 0.6rem; font-size: 0.6rem; }
-        .connect-hero-btns { flex-direction: column; align-items: center; }
-        .btn-cx-primary, .btn-cx-secondary { width: 100%; max-width: 300px; justify-content: center; }
-        .connect-hero-stats { gap: 0; }
-        .cx-stat-item { width: 50%; }
-        .footer-grid { grid-template-columns: 1fr; }
-        .institution-layout { grid-template-columns: 1fr; }
-    }
-
-    @media (max-width: 480px) {
-        .cx-section { padding: 3.5rem 1rem; }
-        .connect-hero { padding-left: 1rem; padding-right: 1rem; }
-        .nexus-strip, .souv-metric-strip { grid-template-columns: repeat(2, 1fr); }
-        .souv-card { padding: 1.5rem 1.25rem; }
-        .nexus-spec-card { padding: 1.5rem 1.25rem; }
-        .rp-card { padding: 1.1rem 1.25rem; }
-        .connect-hero h1 { font-size: clamp(2rem, 10vw, 3rem); }
-        .cx-stat-num { font-size: 1.1rem; }
-        .footer-grid { gap: 2rem; }
-        .eligibility-module, .partner-panel { padding: 1.75rem 1.25rem; }
-        .steps-grid { grid-template-columns: 1fr; }
-    }
-    </style>
+    <link rel="stylesheet" href="gaki-core.css">
+    <link rel="stylesheet" href="connect.css">
+    <script>try{var t=localStorage.getItem('gaki-theme');if(t)document.documentElement.dataset.theme=t;}catch(e){}document.documentElement.classList.add('js');</script>
+    <script type="importmap">{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }</script>
 </head>
 
-<body>
+<body data-page="connect" data-cursor="reticle">
+<a class="skip-link" href="#main">Aller au contenu</a>
+<div class="grain" aria-hidden="true"></div>
 
-<!-- ================================
-     NAVBAR
-================================ -->
-<nav class="navbar" id="navbar">
+<!-- ================= OUVERTURE : acquisition du signal ================= -->
+<div class="boot" id="boot" aria-hidden="true" hidden>
+    <div class="boot-inner">
+        <p class="boot-head">GAKI CONNECT · STATION SOL · DAKAR-PLATEAU</p>
+        <ol class="boot-lines" id="bootLines"></ol>
+        <div class="boot-meter"><span id="bootMeter"></span></div>
+    </div>
+    <button class="boot-skip" id="bootSkip" type="button">Passer</button>
+</div>
+
+<!-- ================= NAVBAR ================= -->
+<nav class="navbar" id="navbar" aria-label="Navigation principale">
     <div class="nav-container">
-        <a href="index.html" class="nav-brand">
-            <img src="images/logo.jpeg" alt="Logo GAKI GROUP">
+        <a href="index.html" class="nav-brand" data-transition="GAKI GROUP" data-transition-label="Retour au groupe">
+            <img src="images/logo.jpeg" alt="" width="34" height="34">
             <span>GAKI GROUP</span>
         </a>
 
-        <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu">
+        <button class="theme-toggle" id="themeToggle" type="button" aria-label="Changer de thème"><span class="tt-icon" aria-hidden="true"></span></button>
+        <button class="nav-toggle" id="navToggle" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="navMenu">
             <span></span><span></span><span></span>
         </button>
 
         <ul class="nav-menu" id="navMenu">
-            <li><a href="index.html#about" class="nav-link">À propos</a></li>
-            <li><a href="gaki-connect.html" class="nav-link nav-link-highlight active">GAKI Connect</a></li>
-            <li><a href="index.html#filiales" class="nav-link">Filiales</a></li>
-            <li><a href="index.html#fondation" class="nav-link">Fondation</a></li>
-            <li><a href="index.html#contact" class="nav-link">Contact</a></li>
+            <li><a href="index.html#groupe" class="nav-link" data-transition="GAKI GROUP" data-transition-label="Retour au groupe">À propos</a></li>
+            <li><a href="gaki-connect.html" class="nav-link" aria-current="page">GAKI Connect</a></li>
+            <li><a href="index.html#filiales" class="nav-link" data-transition="Nos filiales" data-transition-label="Retour au groupe">Filiales</a></li>
+            <li><a href="index.html#fondation" class="nav-link" data-transition="La Fondation" data-transition-label="Retour au groupe">Fondation</a></li>
+            <li><a href="index.html#contact" class="nav-link" data-transition="Contact" data-transition-label="Retour au groupe">Contact</a></li>
+            <li class="nav-menu-cta"><a href="index.html#contact" class="nav-cta" data-transition="Nous rejoindre" data-transition-label="Retour au groupe">Nous rejoindre</a></li>
         </ul>
-
-        <a href="index.html#contact" class="nav-cta">Nous rejoindre</a>
     </div>
 </nav>
 
-<!-- ================================
-     HERO
-================================ -->
-<header class="connect-hero" id="top">
-    <div class="hero-grid"></div>
-    <div class="hero-orbit hero-orbit-1"></div>
-    <div class="hero-orbit hero-orbit-2"></div>
-    <div class="hero-orbit hero-orbit-3"></div>
+<!-- ================= HERO ================= -->
+<header class="hero" id="top">
+    <canvas id="globeCanvas" class="hero-canvas" aria-hidden="true"></canvas>
+    <svg class="leader" id="leader" aria-hidden="true"><path pathLength="1" d="M0,0"/><circle r="3" cx="0" cy="0"/></svg>
+    <div class="globe-labels" id="globeLabels" aria-hidden="true"></div>
 
-    <div class="connect-hero-content">
-        <div class="connect-hero-badge">
-            <i class="fas fa-satellite-dish"></i>
-            FAI Souverain · NexusWave · Zone UEMOA
-        </div>
-        <h1>GAKI <span>CONNECT</span></h1>
-        <p class="connect-hero-sub">"Au-delà de la connectivité, nous forgeons les infrastructures de la souveraineté numérique. "</p>
-        <p class="connect-hero-desc">
-            Gaki Connect transcende le rôle de fournisseur d'accès pour devenir l'opérateur des infrastructures critiques. Nous concevons les solutions de connectivité sécurisées qui garantissent la continuité de service et la souveraineté numérique de nos territoires.
+    <p class="hero-caption" aria-hidden="true">8 États.<br><em>Un seul atterrissage&nbsp;: Dakar.</em></p>
+
+    <div class="hero-inner">
+        <p class="hero-kicker">
+            <span class="hero-kicker-brand">GAKI CONNECT</span>
+            <span class="hero-kicker-sep" aria-hidden="true"></span>
+            Opérateur souverain · Zone UEMOA
         </p>
 
-        <div class="connect-hero-btns">
-            <a href="#institution" class="btn-cx-primary">
-                <i class="fas fa-paper-plane"></i> Soumettre un Projet
-            </a>
-            <a href="#nexuswave" class="btn-cx-secondary">
-                <i class="fas fa-satellite"></i> Découvrir NexusWave
-            </a>
-        </div>
+        <h1 class="hero-title">
+            Vos données<br>
+            atterrissent<br>
+            à Dakar<span class="beacon" id="beacon" aria-hidden="true"></span><span class="sr-only">.</span>
+        </h1>
 
-        <div class="connect-hero-stats">
-            <div class="cx-stat-item">
-                <span class="cx-stat-num">99,99%</span>
-                <span class="cx-stat-label">Disponibilité</span>
-            </div>
-            <div class="cx-stat-item">
-                <span class="cx-stat-num">&lt;50 ms</span>
-                <span class="cx-stat-label">Latence LEO</span>
-            </div>
-            <div class="cx-stat-item">
-                <span class="cx-stat-num gold">8</span>
-                <span class="cx-stat-label">États UEMOA</span>
-            </div>
-            <div class="cx-stat-item">
-                <span class="cx-stat-num">500+</span>
-                <span class="cx-stat-label">Emplois locaux</span>
-            </div>
+        <p class="hero-lede">
+            GAKI Connect conçoit et opère des réseaux satellites multi-orbite — GEO, LEO et Bande L — pour les États, les flottes et les industries de l'UEMOA. Chaque flux est acheminé vers nos infrastructures de Dakar, sans transit par l'étranger.
+        </p>
+
+        <div class="hero-actions">
+            <a href="#institution" class="btn btn-primary" data-magnetic="0.25">Demander une étude technique</a>
+            <a href="#nexuswave" class="btn btn-ghost" data-magnetic="0.25">Voir les solutions</a>
         </div>
     </div>
+
+    <dl class="hud" aria-label="Indicateurs clés">
+        <div class="hud-item"><dt>Disponibilité</dt><dd>99,99&nbsp;%</dd></div>
+        <div class="hud-item"><dt>Latence LEO</dt><dd>&lt;&nbsp;50&nbsp;ms</dd></div>
+        <div class="hud-item"><dt>États UEMOA</dt><dd>8</dd></div>
+        <div class="hud-item"><dt>Emplois locaux</dt><dd>500+</dd></div>
+        <div class="hud-item hud-loc">
+            <dt><span class="hud-dot" aria-hidden="true"></span>Hub souverain · Dakar-Plateau</dt>
+            <dd>14°40′N 17°26′W · <time id="utcClock">--:--:--</time>&nbsp;UTC</dd>
+        </div>
+    </dl>
 </header>
 
-<!-- ================================
-     SOUS-MENU STICKY
-================================ -->
-<nav class="connect-subnav" id="connectSubnav">
-    <div class="connect-subnav-container">
-        <a href="#vision"       class="connect-subnav-link" data-section="vision">Vision</a>
-        <a href="#nexuswave"    class="connect-subnav-link" data-section="nexuswave">NexusWave</a>
-        <a href="#souverainete" class="connect-subnav-link" data-section="souverainete">Souveraineté</a>
-        <a href="#roadmap"      class="connect-subnav-link" data-section="roadmap">Partenaires</a>
-        <a href="#comparison"   class="connect-subnav-link" data-section="comparison">Comparatif</a>
-        <a href="#faq"          class="connect-subnav-link" data-section="faq">FAQ</a>
-        <a href="#institution"  class="connect-subnav-link" data-section="institution">Contact</a>
+<!-- ================= SOUS-NAV ================= -->
+<nav class="subnav" id="connectSubnav" aria-label="Sections GAKI Connect">
+    <div class="subnav-track">
+        <a href="#vision"       class="subnav-link" data-section="vision">Vision</a>
+        <a href="#nexuswave"    class="subnav-link" data-section="nexuswave">Solutions</a>
+        <a href="#souverainete" class="subnav-link" data-section="souverainete">Souveraineté</a>
+        <a href="#roadmap"      class="subnav-link" data-section="roadmap">Partenaires</a>
+        <a href="#comparison"   class="subnav-link" data-section="comparison">Comparatif</a>
+        <a href="#faq"          class="subnav-link" data-section="faq">FAQ</a>
+        <a href="#institution"  class="subnav-link subnav-cta" data-section="institution">Étude technique</a>
     </div>
 </nav>
 
-<main>
+<!-- Altimètre : la page est la descente du signal, de l'orbite GEO jusqu'à Dakar -->
+<div class="alt" id="alt" aria-hidden="true">
+    <span class="alt-tick alt-tick-geo">GEO</span>
+    <span class="alt-tick alt-tick-leo">LEO</span>
+    <span class="alt-tick alt-tick-sol">SOL</span>
+    <div class="alt-track"><span class="alt-fill" id="altFill"></span><span class="alt-sat" id="altSat"></span></div>
+    <p class="alt-read"><span id="altVal">35 786</span> km<br><span class="alt-zone" id="altZone">Orbite GEO</span></p>
+</div>
 
-<!-- ================================
-     1. VISION & MISSION
-================================ -->
-<section id="vision" class="cx-section">
-    <div class="cx-container animate-on-scroll">
-        <span class="cx-section-badge"><i class="fas fa-bullseye"></i> Vision &amp; Mission</span>
-        <h2>L'Excellence Technologique au Service de la <span>Souveraineté</span></h2>
-        <div class="cx-divider"></div>
+<main id="main">
 
-        <!-- Bloc Mission -->
-        <div class="mission-callout">
-            <div class="mission-callout-icon"><i class="fas fa-satellite-dish"></i></div>
-            <div>
-                <h3>Notre Mission</h3>
-                <p>Concevoir, déployer et opérer les infrastructures de connectivité les plus résilientes d'Afrique de l'Ouest — au service de l'autonomie stratégique des 8 États membres de l'UEMOA, de la performance des industries critiques régionales, et de l'inclusion numérique des populations de l'Afrique de l'Ouest.</p>
-            </div>
-        </div>
+<!-- ================= 1. VISION ================= -->
+<section id="vision" class="sec">
+    <div class="wrap">
+        <header class="sec-head reveal">
+            <p class="eyebrow" data-decode>Vision &amp; mission</p>
+            <h2 data-scan>Une technologie au service de la <em>souveraineté</em></h2>
+        </header>
 
-        <!-- 3 Piliers -->
-        <p class="steps-label" style="margin-bottom:1.5rem"><i class="fas fa-layer-group" style="margin-right:.4rem"></i>NOS TROIS PILIERS D'INTERVENTION</p>
-        <ul class="vision-points vision-points-row">
-            <li class="vision-point">
-                <div class="vision-point-icon"><i class="fas fa-shield-halved"></i></div>
-                <div class="vision-point-text">
-                    <strong>Garantir la Continuité Critique</strong>
-                    <span>Disponibilité de 99,99% pour les infrastructures maritimes, terrestres et institutionnelles — même dans les conditions les plus extrêmes.</span>
-                </div>
-            </li>
-            <li class="vision-point">
-                <div class="vision-point-icon"><i class="fas fa-lock"></i></div>
-                <div class="vision-point-text">
-                    <strong>Verrouiller la Souveraineté Numérique</strong>
-                    <span>Imposer le standard du « Landing Local » — chaque flux de données sensible reste 100% sur le territoire national, sous contrôle régalien.</span>
-                </div>
-            </li>
-            <li class="vision-point">
-                <div class="vision-point-icon"><i class="fas fa-satellite"></i></div>
-                <div class="vision-point-text">
-                    <strong>Désenclaver par l'Innovation</strong>
-                    <span>Transformer chaque zone blanche en hub d'opportunités grâce à l'hybridation satellite multi-orbite de nouvelle génération.</span>
-                </div>
-            </li>
-        </ul>
-
-        <!-- Ce qui nous distingue -->
-        <div class="steps-wrap animate-on-scroll">
-            <p class="steps-label"><i class="fas fa-trophy" style="margin-right:.4rem"></i>CE QUI NOUS DISTINGUE</p>
-            <div class="steps-grid">
-                <div class="step-card">
-                    <div class="step-num"><i class="fas fa-certificate" style="font-size:1.1rem"></i></div>
-                    <h4>1er Opérateur Souverain UEMOA</h4>
-                    <p>Premier opérateur à déployer une infrastructure souveraine à l'échelle de la zone UEMOA. Zéro transit étranger — vos données restent sous juridiction nationale et régionale.</p>
-                </div>
-                <div class="step-card">
-                    <div class="step-num"><i class="fas fa-users" style="font-size:1.1rem"></i></div>
-                    <h4>500 Experts Sénégalais</h4>
-                    <p>100% d'emplois directs locaux dès l'amorçage. Une équipe de haut niveau, formée et certifiée, encadrée par GAKI Academy.</p>
-                </div>
-                <div class="step-card">
-                    <div class="step-num"><i class="fas fa-server" style="font-size:1.1rem"></i></div>
-                    <h4>Data Center Souverain à Dakar</h4>
-                    <p>Hub souverain régional — gardien des flux stratégiques des 8 États membres UEMOA, des opérateurs économiques et des forces de sécurité.</p>
-                </div>
-                <div class="step-card">
-                    <div class="step-num"><i class="fas fa-bolt" style="font-size:1.1rem"></i></div>
-                    <h4>Déploiement Rapide &amp; Sur Mesure</h4>
-                    <p>Une structure agile qui conçoit et livre des solutions personnalisées en temps record — flottes maritimes, sites industriels, institutions publiques.</p>
-                </div>
-            </div>
-        </div>
-
-    </div>
-</section>
-
-<!-- ================================
-     2. INFRASTRUCTURE NEXUSWAVE
-================================ -->
-<section id="nexuswave" class="cx-section cx-section-alt">
-    <div class="cx-container animate-on-scroll">
-        <span class="cx-section-badge"><i class="fas fa-layer-group"></i> Nos Solutions</span>
-        <h2>Un Portefeuille Technologique <span>Taillé pour l'Excellence</span></h2>
-        <div class="cx-divider"></div>
-        <p class="cx-section-intro">
-            Chaque client, chaque environnement, chaque défi est unique. C'est pourquoi Gaki Connect a constitué un portefeuille de solutions complémentaires — conçu avec les leaders mondiaux du satellite — pour répondre avec une précision chirurgicale à chaque exigence opérationnelle.
-        </p>
-
-        <!-- Métriques clés -->
-        <div class="nexus-strip">
-            <div class="nexus-strip-item">
-                <span class="ns-value">&lt;&nbsp;50<span class="ns-unit"> ms</span></span>
-                <span class="ns-label">Latence LEO</span>
-            </div>
-            <div class="nexus-strip-item">
-                <span class="ns-value">99.99<span class="ns-unit">%</span></span>
-                <span class="ns-label">Disponibilité</span>
-            </div>
-            <div class="nexus-strip-item">
-                <span class="ns-value">100<span class="ns-unit">%</span></span>
-                <span class="ns-label">Landing Local</span>
-            </div>
-            <div class="nexus-strip-item">
-                <span class="ns-value" style="font-size:1.1rem;letter-spacing:0">GEO&nbsp;<span class="ns-unit">+</span>&nbsp;LEO&nbsp;<span class="ns-unit">+</span>&nbsp;L</span>
-                <span class="ns-label">Multi-Orbite</span>
-            </div>
-        </div>
-
-        <div class="nexus-layout">
-            <div class="nexus-specs">
-                <div class="nexus-spec-card">
-                    <div class="nexus-spec-icon"><i class="fas fa-satellite-dish"></i></div>
-                    <div>
-                        <h4>1. Solutions Multi-Orbites &amp; Hybrides</h4>
-                        <p>Nous intégrons les meilleures capacités des orbites GEO (Haute Capacité) et LEO (Basse Latence). Cette approche délivre une connectivité ultra-rapide et stable, adaptée aussi bien au désenclavement rural qu'aux applications industrielles complexes.</p>
-                    </div>
-                </div>
-                <div class="nexus-spec-card">
-                    <div class="nexus-spec-icon"><i class="fas fa-ship"></i></div>
-                    <div>
-                        <h4>2. NexusWave : L'Excellence Maritime</h4>
-                        <p>Pour les environnements hauturiers, nous déployons la technologie NexusWave. Ce service réseau entièrement géré fusionne les liens satellites pour offrir une connectivité haut débit continue, sécurisée et intelligente, spécifiquement conçue pour les flottes nationales et internationales.</p>
-                    </div>
-                </div>
-                <div class="nexus-spec-card">
-                    <div class="nexus-spec-icon"><i class="fas fa-broadcast-tower"></i></div>
-                    <div>
-                        <h4>3. Continuité Critique en Bande L</h4>
-                        <p>Pour les communications régaliennes et de sécurité, nous exploitons la Bande L — une fréquence résiliente et insensible aux conditions météorologiques extrêmes. C'est la garantie d'un lien permanent pour les missions de sauvetage et la coordination d'État.</p>
-                    </div>
-                </div>
-                <div class="nexus-spec-card">
-                    <div class="nexus-spec-icon"><i class="fas fa-network-wired"></i></div>
-                    <div>
-                        <h4>4. Connectivité Enterprise &amp; IoT</h4>
-                        <p>Solutions dédiées à l'interconnexion de sites distants, à la gestion de capteurs intelligents (IoT) et à la sécurisation des infrastructures critiques terrestres via des protocoles SD-WAN avancés.</p>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Engagement -->
-        <div class="steps-wrap animate-on-scroll" style="margin-top:2.5rem;">
-            <p class="steps-label"><i class="fas fa-handshake" style="margin-right:.4rem"></i>L'ENGAGEMENT GAKI CONNECT</p>
-            <p style="text-align:center; color:var(--cx-muted); font-size:0.9rem; line-height:1.75; max-width:720px; margin:0 auto;">
-                Chaque projet fait l'objet d'une expertise technique préalable. Notre rôle est de sélectionner, d'assembler et d'opérer la combinaison technologique la plus performante pour <strong style="color:var(--cx-text)">garantir votre autonomie et votre efficacité</strong>.
+        <div class="mission reveal">
+            <p class="mission-label">Notre mission</p>
+            <p class="mission-text" data-scrub-words>
+                Concevoir, déployer et opérer les infrastructures de connectivité les plus résilientes d'Afrique de l'Ouest — au service de l'autonomie stratégique des 8 États membres de l'UEMOA, de la performance des industries critiques et de l'inclusion numérique des populations.
             </p>
         </div>
+
+        <div class="pillars reveal" role="list">
+            <article class="pillar" role="listitem">
+                <p class="tag">99,99&nbsp;% de disponibilité</p>
+                <h3>Garantir la continuité critique</h3>
+                <p>Pour les infrastructures maritimes, terrestres et institutionnelles — même dans les conditions les plus extrêmes.</p>
+            </article>
+            <article class="pillar" role="listitem">
+                <p class="tag">Landing local</p>
+                <h3>Verrouiller la souveraineté numérique</h3>
+                <p>Chaque flux de données sensible reste à 100&nbsp;% sur le territoire national, sous contrôle régalien.</p>
+            </article>
+            <article class="pillar" role="listitem">
+                <p class="tag">Multi-orbite</p>
+                <h3>Désenclaver par l'innovation</h3>
+                <p>Transformer chaque zone blanche en hub d'opportunités grâce à l'hybridation satellite de nouvelle génération.</p>
+            </article>
+        </div>
+
+        <div class="distinct reveal">
+            <h3 class="sub-label">Ce qui nous distingue</h3>
+            <ul class="distinct-list">
+                <li>
+                    <strong>1<sup>er</sup> opérateur souverain UEMOA</strong>
+                    <span>Premier opérateur à déployer une infrastructure souveraine à l'échelle de la zone. Zéro transit étranger — vos données restent sous juridiction nationale et régionale.</span>
+                </li>
+                <li>
+                    <strong>500 experts sénégalais</strong>
+                    <span>100&nbsp;% d'emplois directs locaux dès l'amorçage. Une équipe formée et certifiée, encadrée par GAKI Academy.</span>
+                </li>
+                <li>
+                    <strong>Data center souverain à Dakar</strong>
+                    <span>Hub régional — gardien des flux stratégiques des États membres, des opérateurs économiques et des forces de sécurité.</span>
+                </li>
+                <li>
+                    <strong>Déploiement rapide et sur mesure</strong>
+                    <span>Une structure agile qui conçoit et livre des solutions personnalisées : flottes maritimes, sites industriels, institutions publiques.</span>
+                </li>
+            </ul>
+        </div>
     </div>
 </section>
 
-<!-- ================================
-     3. SOUVERAINETÉ & CYBER-DÉFENSE
-================================ -->
-<section id="souverainete" class="cx-section">
-    <div class="cx-container animate-on-scroll">
-        <span class="cx-section-badge gold-badge"><i class="fas fa-shield-halved"></i> Souveraineté Numérique</span>
-        <h2>L'Infrastructure de <span class="gold">Souveraineté Numérique</span></h2>
-        <div class="cx-divider gold"></div>
-        <p class="cx-section-intro">
-            « Dans un monde interconnecté, la souveraineté numérique n'est pas une option — c'est le fondement de toute indépendance stratégique. »
+<!-- ================= 2. SOLUTIONS ================= -->
+<section id="nexuswave" class="sec sec-alt">
+    <div class="wrap">
+        <header class="sec-head reveal">
+            <p class="eyebrow" data-decode>Nos solutions</p>
+            <h2 data-scan>Un portefeuille taillé pour <em>chaque environnement</em></h2>
+            <p class="sec-intro">Chaque client, chaque terrain, chaque contrainte est unique. GAKI Connect assemble — avec les leaders mondiaux du satellite — la combinaison d'orbites et de fréquences qui répond exactement à votre exigence opérationnelle.</p>
+        </header>
+
+        <div class="sol reveal">
+            <div class="sol-progress" aria-hidden="true"><span id="solProg"></span></div>
+            <div class="sol-tabs" role="tablist" aria-label="Solutions GAKI Connect" aria-orientation="vertical">
+                <button class="sol-tab" role="tab" id="tab-multi" aria-controls="panel-multi" aria-selected="true" data-layers="leo geo">
+                    <span class="sol-tab-kicker">GEO + LEO</span>
+                    <span class="sol-tab-title">Multi-orbite &amp; hybride</span>
+                    <span class="sol-tab-bar" aria-hidden="true"><i></i></span>
+                </button>
+                <button class="sol-tab" role="tab" id="tab-nexus" aria-controls="panel-nexus" aria-selected="false" tabindex="-1" data-layers="leo geo sea">
+                    <span class="sol-tab-kicker">Haute mer</span>
+                    <span class="sol-tab-title">NexusWave maritime</span>
+                    <span class="sol-tab-bar" aria-hidden="true"><i></i></span>
+                </button>
+                <button class="sol-tab" role="tab" id="tab-lband" aria-controls="panel-lband" aria-selected="false" tabindex="-1" data-layers="l sea ground">
+                    <span class="sol-tab-kicker">Tous temps</span>
+                    <span class="sol-tab-title">Continuité en Bande L</span>
+                    <span class="sol-tab-bar" aria-hidden="true"><i></i></span>
+                </button>
+                <button class="sol-tab" role="tab" id="tab-iot" aria-controls="panel-iot" aria-selected="false" tabindex="-1" data-layers="geo ground">
+                    <span class="sol-tab-kicker">SD-WAN</span>
+                    <span class="sol-tab-title">Enterprise &amp; IoT</span>
+                    <span class="sol-tab-bar" aria-hidden="true"><i></i></span>
+                </button>
+            </div>
+
+            <div class="sol-stage">
+                <figure class="sol-diagram" aria-hidden="true">
+                    <svg viewBox="0 0 400 260" id="solDiagram" class="show-leo show-geo">
+                        <defs>
+                            <radialGradient id="dg-earth" cx="50%" cy="0%" r="70%">
+                                <stop offset="0" stop-color="#2A1E4A"/>
+                                <stop offset="1" stop-color="#120C22"/>
+                            </radialGradient>
+                        </defs>
+                        <!-- orbites -->
+                        <circle class="d-orbit d-geo-orbit" cx="200" cy="560" r="520"/>
+                        <circle class="d-orbit d-leo-orbit" cx="200" cy="560" r="372"/>
+                        <!-- Terre -->
+                        <circle cx="200" cy="560" r="330" fill="url(#dg-earth)" class="d-earth"/>
+
+                        <!-- GEO -->
+                        <g class="lyr lyr-geo">
+                            <line class="d-beam" x1="200" y1="40" x2="200" y2="230"/>
+                            <g class="d-sat" transform="translate(200 40)"><rect x="-3" y="-3" width="6" height="6"/><path d="M-12 0h7M5 0h7"/></g>
+                            <text x="214" y="36" class="d-label">GEO</text>
+                        </g>
+                        <!-- LEO -->
+                        <g class="lyr lyr-leo">
+                            <line class="d-beam" x1="110" y1="199" x2="200" y2="230"/>
+                            <line class="d-beam" x1="290" y1="199" x2="200" y2="230"/>
+                            <g class="d-sat" transform="translate(110 199)"><rect x="-3" y="-3" width="6" height="6"/><path d="M-11 0h6M5 0h6"/></g>
+                            <g class="d-sat" transform="translate(290 199)"><rect x="-3" y="-3" width="6" height="6"/><path d="M-11 0h6M5 0h6"/></g>
+                            <text x="62" y="186" class="d-label">LEO</text>
+                        </g>
+                        <!-- Bande L -->
+                        <g class="lyr lyr-l">
+                            <line class="d-beam d-beam-l" x1="330" y1="57" x2="306" y2="240"/>
+                            <line class="d-beam d-beam-l" x1="330" y1="57" x2="120" y2="240"/>
+                            <g class="d-sat" transform="translate(330 57)"><rect x="-3" y="-3" width="6" height="6"/><path d="M-12 0h7M5 0h7"/></g>
+                            <text x="344" y="53" class="d-label">BANDE L</text>
+                        </g>
+                        <!-- Mer + navire -->
+                        <g class="lyr lyr-sea">
+                            <path class="d-sea" d="M268 252c6-4 12-4 18 0s12 4 18 0 12-4 18 0 12 4 18 0"/>
+                            <path class="d-ship" d="M296 244h22l-4 6h-14z M304 244v-7h6v7"/>
+                        </g>
+                        <!-- Sites terrestres -->
+                        <g class="lyr lyr-ground">
+                            <path class="d-link" d="M80 252 L120 240 L160 232"/>
+                            <rect class="d-node" x="76" y="248" width="8" height="8"/>
+                            <rect class="d-node" x="116" y="236" width="8" height="8"/>
+                            <rect class="d-node" x="156" y="228" width="8" height="8"/>
+                        </g>
+                        <!-- Hub Dakar -->
+                        <circle class="d-hub-ring" cx="200" cy="230" r="9"/>
+                        <circle class="d-hub" cx="200" cy="230" r="4"/>
+                        <text x="200" y="252" class="d-label d-label-hub" text-anchor="middle">DAKAR</text>
+                    </svg>
+                    <figcaption class="sr-only">Schéma des orbites mobilisées par la solution sélectionnée.</figcaption>
+                </figure>
+
+                <div class="sol-panel" role="tabpanel" id="panel-multi" aria-labelledby="tab-multi" tabindex="0">
+                    <h3>Solutions multi-orbites &amp; hybrides</h3>
+                    <p>Nous intégrons les meilleures capacités des orbites GEO (haute capacité) et LEO (basse latence). Cette approche délivre une connectivité rapide et stable, adaptée aussi bien au désenclavement rural qu'aux applications industrielles complexes.</p>
+                    <dl class="spec">
+                        <div><dt>Orbites</dt><dd>GEO + LEO</dd></div>
+                        <div><dt>Latence LEO</dt><dd>&lt;&nbsp;50&nbsp;ms</dd></div>
+                        <div><dt>Usages</dt><dd>Zones rurales, sites industriels</dd></div>
+                    </dl>
+                </div>
+                <div class="sol-panel" role="tabpanel" id="panel-nexus" aria-labelledby="tab-nexus" tabindex="0" hidden>
+                    <h3>NexusWave : l'excellence maritime</h3>
+                    <p>Pour les environnements hauturiers, nous déployons la technologie NexusWave. Ce service réseau entièrement géré fusionne les liens satellites pour offrir une connectivité haut débit continue, sécurisée et intelligente aux flottes nationales et internationales.</p>
+                    <dl class="spec">
+                        <div><dt>Environnement</dt><dd>Haute mer, eaux territoriales</dd></div>
+                        <div><dt>Service</dt><dd>Entièrement géré</dd></div>
+                        <div><dt>Clients</dt><dd>Flottes nationales et internationales</dd></div>
+                    </dl>
+                </div>
+                <div class="sol-panel" role="tabpanel" id="panel-lband" aria-labelledby="tab-lband" tabindex="0" hidden>
+                    <h3>Continuité critique en Bande L</h3>
+                    <p>Pour les communications régaliennes et de sécurité, nous exploitons la Bande L — une fréquence résiliente et insensible aux conditions météorologiques extrêmes. C'est la garantie d'un lien permanent pour les missions de sauvetage et la coordination d'État.</p>
+                    <dl class="spec">
+                        <div><dt>Fréquence</dt><dd>Bande L</dd></div>
+                        <div><dt>Propriété</dt><dd>Insensible à la météo</dd></div>
+                        <div><dt>Usages</dt><dd>Sauvetage, coordination d'État</dd></div>
+                    </dl>
+                </div>
+                <div class="sol-panel" role="tabpanel" id="panel-iot" aria-labelledby="tab-iot" tabindex="0" hidden>
+                    <h3>Connectivité Enterprise &amp; IoT</h3>
+                    <p>Des solutions dédiées à l'interconnexion de sites distants, à la gestion de capteurs intelligents (IoT) et à la sécurisation des infrastructures critiques terrestres via des protocoles SD-WAN avancés.</p>
+                    <dl class="spec">
+                        <div><dt>Protocole</dt><dd>SD-WAN</dd></div>
+                        <div><dt>Périmètre</dt><dd>Sites distants, capteurs IoT</dd></div>
+                        <div><dt>Données</dt><dd>100&nbsp;% landing local</dd></div>
+                    </dl>
+                </div>
+            </div>
+        </div>
+
+        <p class="engagement reveal">
+            <span class="engagement-label">L'engagement GAKI Connect</span>
+            Chaque projet fait l'objet d'une expertise technique préalable. Notre rôle : sélectionner, assembler et opérer la combinaison technologique la plus performante pour <strong>garantir votre autonomie et votre efficacité</strong>.
         </p>
+    </div>
+</section>
 
-        <!-- Indicateurs régaliens -->
-        <div class="souv-metric-strip">
-            <div class="sms-item">
-                <span class="sms-value"><i class="fas fa-shield-halved" style="font-size:1.5rem"></i></span>
-                <span class="sms-label">Cyber-résilience Active</span>
-            </div>
-            <div class="sms-item">
-                <span class="sms-value">0<span style="font-size:0.75rem; font-weight:600">%</span></span>
-                <span class="sms-label">Transit Étranger</span>
-            </div>
-            <div class="sms-item">
-                <span class="sms-value" style="font-size:1.15rem">AES‑256</span>
-                <span class="sms-label">Grade Militaire</span>
-            </div>
-            <div class="sms-item">
-                <span class="sms-value" style="font-size:1.15rem">24/7</span>
-                <span class="sms-label">NOC · Vigilance</span>
-            </div>
+<!-- ================= 3. SOUVERAINETÉ ================= -->
+<section id="souverainete" class="sec">
+    <div class="wrap">
+        <header class="sec-head reveal">
+            <p class="eyebrow eyebrow-crimson" data-decode>Souveraineté numérique</p>
+            <h2 data-scan>Vos données ne quittent <em>pas le territoire</em></h2>
+        </header>
+
+        <blockquote class="pull reveal">
+            <p>« Dans un monde interconnecté, la souveraineté numérique n'est pas une option — c'est le fondement de toute indépendance stratégique. »</p>
+        </blockquote>
+
+        <div class="duel">
+            <p class="duel-title">Trajet d'une donnée</p>
+
+            <figure class="duel-card duel-std reveal">
+                <figcaption class="duel-head">
+                    <span class="duel-who">Opérateur standard</span>
+                    <span class="duel-verdict">Vos données quittent le territoire.</span>
+                </figcaption>
+                <svg class="duel-svg" viewBox="0 0 400 260" role="img" aria-labelledby="dsDesc">
+                    <desc id="dsDesc">La donnée part du client, franchit la frontière vers un nœud étranger, puis revient vers sa destination nationale.</desc>
+                    <defs>
+                        <pattern id="dGridA" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r=".9" class="d-dot"/></pattern>
+                    </defs>
+                    <rect x="0" y="0" width="240" height="260" class="d-terr"/>
+                    <rect x="240" y="0" width="160" height="260" fill="url(#dGridA)"/>
+                    <line x1="240" y1="0" x2="240" y2="260" class="d-border"/>
+                    <text x="14" y="22" class="d-zone">Territoire national</text>
+                    <text x="254" y="22" class="d-zone d-zone-out">Hors juridiction</text>
+
+                    <path id="dStd" class="d-route d-route-std" d="M50 170 C140 170 200 110 320 110 C385 110 385 210 300 210 L170 210"/>
+                    <circle cx="50" cy="170" r="6" class="d-node"/>
+                    <circle cx="320" cy="110" r="8" class="d-node d-node-foreign"/>
+                    <circle cx="170" cy="210" r="6" class="d-node"/>
+                    <text x="50" y="196" class="d-lbl" text-anchor="middle">Client</text>
+                    <text x="320" y="88" class="d-lbl d-lbl-dim" text-anchor="middle">Nœud étranger</text>
+                    <text x="170" y="236" class="d-lbl" text-anchor="middle">Destination</text>
+
+                    <g class="d-cross" transform="translate(240 119)"><circle r="9" class="d-alert-ring"/><circle r="3.5" class="d-alert"/></g>
+                    <g class="d-cross d-cross-2" transform="translate(240 210)"><circle r="9" class="d-alert-ring"/><circle r="3.5" class="d-alert"/></g>
+                    <text x="232" y="104" class="d-tag" text-anchor="end">Sortie</text>
+                    <text x="232" y="232" class="d-tag" text-anchor="end">Retour</text>
+
+                    <g class="d-packets">
+                        <circle r="4" class="d-pkt-std"><animateMotion dur="5s" repeatCount="indefinite" rotate="auto"><mpath href="#dStd"/></animateMotion></circle>
+                        <circle r="4" class="d-pkt-std"><animateMotion dur="5s" begin="2.5s" repeatCount="indefinite"><mpath href="#dStd"/></animateMotion></circle>
+                    </g>
+                </svg>
+                <dl class="duel-stats">
+                    <div><dt>Juridictions traversées</dt><dd>2</dd></div>
+                    <div><dt>Transit étranger</dt><dd>Oui</dd></div>
+                    <div><dt>Dépendance</dt><dd>Câbles sous-marins</dd></div>
+                </dl>
+            </figure>
+
+            <figure class="duel-card duel-gaki reveal">
+                <figcaption class="duel-head">
+                    <span class="duel-who">GAKI Connect</span>
+                    <span class="duel-verdict">Vos données restent au Sénégal.</span>
+                </figcaption>
+                <svg class="duel-svg" viewBox="0 0 400 260" role="img" aria-labelledby="dgDesc">
+                    <desc id="dgDesc">La donnée part du client, monte au satellite et redescend au hub de Dakar. Le faisceau couvre uniquement le territoire national.</desc>
+                    <defs>
+                        <pattern id="dGridB" width="14" height="14" patternUnits="userSpaceOnUse"><circle cx="7" cy="7" r=".9" class="d-dot"/></pattern>
+                        <linearGradient id="dBeam" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0" class="d-beam-a"/>
+                            <stop offset="1" class="d-beam-b"/>
+                        </linearGradient>
+                    </defs>
+                    <rect x="0" y="0" width="240" height="260" class="d-terr d-terr-on"/>
+                    <rect x="240" y="0" width="160" height="260" fill="url(#dGridB)"/>
+                    <line x1="240" y1="0" x2="240" y2="260" class="d-border"/>
+                    <text x="14" y="22" class="d-zone">Territoire national</text>
+                    <text x="254" y="22" class="d-zone d-zone-out">Hors juridiction</text>
+
+                    <path class="d-footprint" d="M140 56 L18 248 L232 248 Z" fill="url(#dBeam)"/>
+                    <path id="dGaki" class="d-route d-route-gaki" pathLength="1" d="M50 200 L140 56 L210 200"/>
+                    <circle cx="50" cy="200" r="6" class="d-node"/>
+                    <g transform="translate(140 52)" class="d-sat"><rect x="-5" y="-5" width="10" height="10"/><path d="M-19 0h10M9 0h10"/></g>
+                    <circle cx="210" cy="200" r="13" class="d-hub-ring"/>
+                    <circle cx="210" cy="200" r="6.5" class="d-hub"/>
+                    <text x="50" y="226" class="d-lbl" text-anchor="middle">Client</text>
+                    <text x="160" y="40" class="d-lbl">Satellite</text>
+                    <text x="210" y="228" class="d-lbl d-lbl-hub" text-anchor="middle">Hub Dakar</text>
+                    <text x="320" y="135" class="d-quiet" text-anchor="middle">aucun flux</text>
+
+                    <g class="d-packets">
+                        <circle r="4" class="d-pkt-gaki"><animateMotion dur="2.2s" repeatCount="indefinite"><mpath href="#dGaki"/></animateMotion></circle>
+                        <circle r="4" class="d-pkt-gaki"><animateMotion dur="2.2s" begin="1.1s" repeatCount="indefinite"><mpath href="#dGaki"/></animateMotion></circle>
+                    </g>
+                </svg>
+                <dl class="duel-stats">
+                    <div><dt>Juridictions traversées</dt><dd>1</dd></div>
+                    <div><dt>Transit étranger</dt><dd>0&nbsp;%</dd></div>
+                    <div><dt>Disponibilité</dt><dd>99,99&nbsp;%</dd></div>
+                </dl>
+            </figure>
         </div>
 
-        <div class="souv-grid">
-            <div class="souv-card gold-accent">
-                <span class="souv-card-num">01</span>
-                <div class="souv-card-icon"><i class="fas fa-landmark"></i></div>
-                <h4>Audit et Transparence Institutionnelle</h4>
-                <p>Notre infrastructure est conçue pour offrir aux autorités régulatrices une visibilité totale sur la conformité des flux stratégiques. Gaki Connect s'inscrit comme un partenaire technique de l'État, garantissant que la nation reste maîtresse de son espace numérique.</p>
+        <div class="guards reveal">
+            <article class="guard">
+                <p class="tag tag-crimson">0&nbsp;% transit étranger</p>
+                <h3>Audit et transparence institutionnelle</h3>
+                <p>Notre infrastructure offre aux autorités régulatrices une visibilité totale sur la conformité des flux stratégiques. GAKI Connect s'inscrit comme partenaire technique de l'État : la nation reste maîtresse de son espace numérique.</p>
+            </article>
+            <article class="guard">
+                <p class="tag">Cyber-résilience active</p>
+                <h3>Unité de veille et d'expertise</h3>
+                <p>Une équipe d'ingénieurs et d'experts en cybersécurité surveille les infrastructures critiques. Elle assure la détection proactive et la réponse aux incidents, pour un réseau national plus robuste.</p>
+            </article>
+            <article class="guard">
+                <p class="tag">AES-256</p>
+                <h3>Sécurité de grade militaire</h3>
+                <p>Un chiffrement avancé pour une confidentialité absolue des échanges institutionnels. L'intégrité des communications de l'État, des forces de défense et des entreprises nationales est garantie.</p>
+            </article>
+            <article class="guard">
+                <p class="tag">NOC 24/7</p>
+                <h3>Vigilance permanente</h3>
+                <p>Monitoring en continu depuis notre Centre d'Opérations Réseau. Surveillance en temps réel et détection proactive des menaces : aucun événement critique ne passe inaperçu.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<!-- ================= 4. PARTENAIRES ================= -->
+<section id="roadmap" class="sec sec-alt">
+    <div class="wrap">
+        <header class="sec-head reveal">
+            <p class="eyebrow" data-decode>Partenaires</p>
+            <h2 data-scan>Un écosystème de confiance, des <em>partenaires mondiaux</em></h2>
+            <p class="sec-intro">La crédibilité de GAKI Connect repose sur des alliances avec les acteurs les plus reconnus du secteur. Nos partenaires technologiques et institutionnels garantissent l'excellence opérationnelle.</p>
+        </header>
+
+        <div class="partners reveal">
+            <article class="partner">
+                <div class="partner-media"><img src="images/partner-viasat-inmarsat.jpg" alt="Viasat · Inmarsat" loading="lazy"></div>
+                <div class="partner-body">
+                    <p class="tag">Satellite · mondial</p>
+                    <h3>Viasat · Inmarsat</h3>
+                    <p>Accès prioritaire aux constellations GEO &amp; LEO — couverture Ka et Bande L mondiale.</p>
+                </div>
+            </article>
+            <article class="partner">
+                <div class="partner-media"><img src="images/partner-cosama.jpg" alt="COSAMA SA — Consortium Sénégalais d'Activités Maritimes" loading="lazy"></div>
+                <div class="partner-body">
+                    <p class="tag">Maritime · national</p>
+                    <h3>COSAMA SA</h3>
+                    <p>Consortium Sénégalais d'Activités Maritimes — la flotte nationale connectée en haute mer.</p>
+                </div>
+            </article>
+            <article class="partner">
+                <div class="partner-media partner-media-type" aria-hidden="true">
+                    <span>GAKI</span><i>×</i><span>UEMOA</span>
+                </div>
+                <div class="partner-body">
+                    <p class="tag">Déploiement · régional</p>
+                    <h3>Zone UEMOA</h3>
+                    <p>Accord stratégique régional — 8 États membres, 3,2 millions de km² couverts.</p>
+                </div>
+            </article>
+        </div>
+
+        <figure class="map reveal">
+            <div class="map-frame">
+                <img src="images/carte-uemoa.png" alt="Carte de couverture GAKI Connect sur la zone UEMOA, avec Dakar comme hub central" loading="lazy">
+                <span class="map-corner tl" aria-hidden="true"></span>
+                <span class="map-corner tr" aria-hidden="true"></span>
+                <span class="map-corner bl" aria-hidden="true"></span>
+                <span class="map-corner br" aria-hidden="true"></span>
             </div>
-            <div class="souv-card">
-                <span class="souv-card-num">02</span>
-                <div class="souv-card-icon"><i class="fas fa-user-shield"></i></div>
-                <h4>Unité de Veille et d'Expertise</h4>
-                <p>Une équipe d'ingénieurs et d'experts en cybersécurité est mobilisée pour la surveillance des infrastructures critiques. Cette unité assure la détection proactive et la réponse aux incidents, renforçant ainsi la robustesse du réseau national.</p>
+            <figcaption>
+                <span>Zone de déploiement — UEMOA</span>
+                <span>8 États membres · 3&nbsp;200&nbsp;000&nbsp;km² · couverture satellite permanente</span>
+            </figcaption>
+        </figure>
+
+        <div class="accred reveal">
+            <h3 class="sub-label">Conformité &amp; accréditations</h3>
+            <ul class="accred-list">
+                <li><strong>Opérateur agréé par l'ARTP</strong><span>Conformité à la loi n°2022-21 du 19 juin 2022</span></li>
+                <li><strong>Normes cybersécurité UEMOA</strong><span>Protocoles de sécurité régionaux intégrés nativement</span></li>
+                <li><strong>Landing local intégral</strong><span>Zéro transit étranger — données sous juridiction nationale</span></li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- ================= 5. COMPARATIF ================= -->
+<section id="comparison" class="sec">
+    <div class="wrap">
+        <header class="sec-head reveal">
+            <p class="eyebrow" data-decode>Analyse comparative</p>
+            <h2 data-scan>GAKI Connect face aux <em>opérateurs standards</em></h2>
+            <p class="sec-intro">Une infrastructure conçue pour la souveraineté et la résilience nationale — pas pour la seule rentabilité d'un acteur étranger.</p>
+        </header>
+
+        <div class="cmp reveal" role="table" aria-label="Comparatif GAKI Connect et opérateurs standards">
+            <div class="cmp-row cmp-head" role="row">
+                <div role="columnheader">Critère</div>
+                <div role="columnheader">Opérateurs standards</div>
+                <div role="columnheader" class="cmp-gaki">GAKI Connect</div>
             </div>
-            <div class="souv-card">
-                <span class="souv-card-num">03</span>
-                <div class="souv-card-icon"><i class="fas fa-lock"></i></div>
-                <h4>Sécurité de Grade Militaire</h4>
-                <p>Chiffrement avancé AES-256 pour une confidentialité absolue des échanges institutionnels. L'intégrité des communications de l'État, des forces de défense et des entreprises nationales est garantie.</p>
+            <div class="cmp-row" role="row">
+                <div role="rowheader" class="cmp-crit">Couverture</div>
+                <div role="cell" class="cmp-std" data-label="Opérateurs standards">Concentration sur les zones urbaines denses — zones rurales et blanches ignorées.</div>
+                <div role="cell" class="cmp-gaki" data-label="GAKI Connect">Couverture totale : zones rurales, zones blanches et haute mer incluses.</div>
             </div>
-            <div class="souv-card gold-accent">
-                <span class="souv-card-num">04</span>
-                <div class="souv-card-icon"><i class="fas fa-eye"></i></div>
-                <h4>Vigilance 24/7 · NOC</h4>
-                <p>Monitoring permanent assuré par le Centre d'Opérations Réseau (NOC). Surveillance en temps réel et détection proactive des menaces — aucun événement critique ne passe inaperçu.</p>
+            <div class="cmp-row" role="row">
+                <div role="rowheader" class="cmp-crit">Continuité de service</div>
+                <div role="cell" class="cmp-std" data-label="Opérateurs standards">Dépendance aux câbles sous-marins et aux infrastructures terrestres — ~95&nbsp;% de disponibilité.</div>
+                <div role="cell" class="cmp-gaki" data-label="GAKI Connect">Architecture hybride GEO / LEO / Bande L — 99,99&nbsp;% de disponibilité.</div>
+            </div>
+            <div class="cmp-row" role="row">
+                <div role="rowheader" class="cmp-crit">Gestion des données</div>
+                <div role="cell" class="cmp-std" data-label="Opérateurs standards">Transit international — données routées via des nœuds étrangers hors contrôle national.</div>
+                <div role="cell" class="cmp-gaki" data-label="GAKI Connect">Landing local intégral — 100&nbsp;% des flux sécurisés sur le territoire national.</div>
+            </div>
+            <div class="cmp-row" role="row">
+                <div role="rowheader" class="cmp-crit">Connectivité maritime</div>
+                <div role="cell" class="cmp-std" data-label="Opérateurs standards">Inexistante ou très limitée — les flottes en haute mer restent isolées.</div>
+                <div role="cell" class="cmp-gaki" data-label="GAKI Connect">Technologie NexusWave dédiée — flottes nationales et internationales connectées.</div>
+            </div>
+            <div class="cmp-row" role="row">
+                <div role="rowheader" class="cmp-crit">Sécurité &amp; monitoring</div>
+                <div role="cell" class="cmp-std" data-label="Opérateurs standards">Protocoles mutualisés standards — pas d'unité dédiée à la cybersécurité nationale.</div>
+                <div role="cell" class="cmp-gaki" data-label="GAKI Connect">Unité de souveraineté dédiée, chiffrement AES-256 et NOC 24/7.</div>
+            </div>
+            <div class="cmp-row" role="row">
+                <div role="rowheader" class="cmp-crit">Positionnement</div>
+                <div role="cell" class="cmp-std" data-label="Opérateurs standards">Simple fournisseur d'accès — logique commerciale multinationale.</div>
+                <div role="cell" class="cmp-gaki" data-label="GAKI Connect">Partenaire d'infrastructure pour l'autonomie numérique nationale.</div>
             </div>
         </div>
     </div>
 </section>
 
-<!-- ================================
-     3b. ÉCOSYSTÈME DE CONFIANCE
-================================ -->
-<section id="roadmap" class="cx-section cx-section-alt">
-    <div class="cx-container animate-on-scroll">
-        <span class="cx-section-badge gold-badge"><i class="fas fa-handshake"></i> Partenaires</span>
-        <h2>Un Écosystème de Confiance &amp; <span class="gold">Des Partenaires Mondiaux</span></h2>
-        <div class="cx-divider gold"></div>
-        <p class="cx-section-intro">
-            La crédibilité de Gaki Connect repose sur des alliances stratégiques avec les acteurs les plus reconnus du secteur. Nos partenaires technologiques et institutionnels sont la garantie d'une excellence opérationnelle.
-        </p>
+<!-- ================= 6. FAQ ================= -->
+<section id="faq" class="sec sec-alt">
+    <div class="wrap faq-layout">
+        <header class="sec-head faq-head reveal">
+            <p class="eyebrow" data-decode>FAQ</p>
+            <h2 data-scan>Questions <em>fréquentes</em></h2>
+            <p class="sec-intro">Une question technique précise&nbsp;? Notre équipe répond sous 48&nbsp;h via le <a href="#institution">formulaire d'étude</a>.</p>
+        </header>
 
-        <!-- Logos partenaires -->
-        <div class="partner-logos-grid">
-            <div class="partner-logo-card">
-                <img src="images/partner-viasat-inmarsat.jpg" alt="Viasat — Partenaire Satellite Mondial">
-                <span>Partenaire Satellitaire Mondial</span>
-                <p class="partner-card-desc">Accès prioritaire aux constellations GEO &amp; LEO — couverture Ka/L-Band mondiale</p>
-            </div>
-            <div class="partner-logo-card">
-                <img src="images/partner-cosama.jpg" alt="COSAMA SA — Consortium Sénégalais d'Activités Maritimes">
-                <span>Partenaire Maritime National</span>
-                <p class="partner-card-desc">Consortium Sénégalais d'Activités Maritimes — flotte nationale connectée en haute mer</p>
-            </div>
-            <div class="partner-logo-card">
-                <div class="partner-brands">
-                    <span class="brand-pill brand-gaki">GAKI</span>
-                    <span class="brand-sep">×</span>
-                    <span class="brand-pill brand-uemoa">UEMOA</span>
-                </div>
-                <i class="fas fa-globe-africa partner-card-icon"></i>
-                <span>Déploiement Régional UEMOA</span>
-                <p class="partner-card-desc">Accord stratégique régional — 8 États membres · 3,2 millions km² couverts</p>
-            </div>
-        </div>
-
-        <!-- Carte UEMOA -->
-        <p class="steps-label" style="margin-bottom:1.5rem"><i class="fas fa-globe-africa" style="margin-right:.4rem"></i>ZONE DE DÉPLOIEMENT — UEMOA</p>
-        <div class="uemoa-coverage-visual">
-            <img src="images/carte-uemoa.png"
-                 alt="Carte de couverture GAKI Connect – Zone UEMOA"
-                 class="uemoa-map-img" />
-            <div class="uemoa-coverage-footer">
-                <i class="fas fa-check-circle"></i>8 États Membres · 3 200 000 km² · Couverture Satellite Permanente · Data Souverain
-            </div>
-        </div>
-
-        <!-- Accréditations -->
-        <p class="steps-label" style="margin-bottom:1.5rem"><i class="fas fa-certificate" style="margin-right:.4rem"></i>CONFORMITÉ &amp; ACCRÉDITATIONS</p>
-        <div class="accred-strip">
-            <div class="accred-item">
-                <i class="fas fa-shield-halved"></i>
-                <div>
-                    <strong>Opérateur agréé par l'ARTP</strong>
-                    <span>Conformité Loi n°2022-21 du 19 juin 2022</span>
-                </div>
-            </div>
-            <div class="accred-item">
-                <i class="fas fa-lock"></i>
-                <div>
-                    <strong>Normes Cybersécurité UEMOA</strong>
-                    <span>Protocoles de sécurité régionaux intégrés nativement</span>
-                </div>
-            </div>
-            <div class="accred-item">
-                <i class="fas fa-flag"></i>
-                <div>
-                    <strong>Landing Local Intégral</strong>
-                    <span>Zéro transit étranger — données sous juridiction nationale</span>
-                </div>
-            </div>
-        </div>
-
-    </div>
-</section>
-
-<!-- ================================
-     5b. TABLEAU COMPARATIF
-================================ -->
-<section id="comparison" class="cx-section">
-    <div class="cx-container animate-on-scroll">
-        <span class="cx-section-badge"><i class="fas fa-balance-scale"></i> Analyse Comparative</span>
-        <h2>GAKI Connect <span>vs</span> Opérateurs Standards</h2>
-        <div class="cx-divider"></div>
-        <p class="cx-section-intro">Une infrastructure conçue pour la souveraineté et la résilience nationale — pas pour la seule rentabilité d'un acteur étranger.</p>
-
-        <div class="compare-rows">
-            <!-- En-tête -->
-            <div class="compare-row compare-header">
-                <div class="compare-cell cell-label">Critère</div>
-                <div class="compare-cell cell-classic"><i class="fas fa-times" style="margin-right:.4rem;opacity:.5"></i>Opérateurs Standards</div>
-                <div class="compare-cell cell-gaki"><i class="fas fa-check" style="margin-right:.4rem"></i>GAKI Connect</div>
-            </div>
-            <!-- Lignes -->
-            <div class="compare-row">
-                <div class="compare-cell cell-label">Périmètre de Couverture</div>
-                <div class="compare-cell cell-classic"><i class="fas fa-times ico-no"></i>Concentration sur les zones urbaines à haute densité — zones rurales et blanches ignorées</div>
-                <div class="compare-cell cell-gaki"><i class="fas fa-check ico-ok"></i>Couverture totale : zones rurales, zones blanches et haute mer incluses</div>
-            </div>
-            <div class="compare-row">
-                <div class="compare-cell cell-label">Continuité de Service</div>
-                <div class="compare-cell cell-classic"><i class="fas fa-times ico-no"></i>Dépendance aux câbles sous-marins et infrastructures terrestres — ~95% de disponibilité</div>
-                <div class="compare-cell cell-gaki"><i class="fas fa-check ico-ok"></i>Architecture hybride GEO/LEO/L-Band — résilience absolue à 99,99%</div>
-            </div>
-            <div class="compare-row">
-                <div class="compare-cell cell-label">Gestion des Données</div>
-                <div class="compare-cell cell-classic"><i class="fas fa-times ico-no"></i>Transit international — données routées via des nœuds étrangers hors contrôle national</div>
-                <div class="compare-cell cell-gaki"><i class="fas fa-check ico-ok"></i>Landing Local Intégral — 100% des flux sécurisés sur le territoire national</div>
-            </div>
-            <div class="compare-row">
-                <div class="compare-cell cell-label">Connectivité Maritime</div>
-                <div class="compare-cell cell-classic"><i class="fas fa-times ico-no"></i>Inexistante ou très limitée — les flottes nationales en haute mer restent isolées</div>
-                <div class="compare-cell cell-gaki"><i class="fas fa-check ico-ok"></i>Technologie NexusWave dédiée haute mer — flottes nationales et internationales connectées</div>
-            </div>
-            <div class="compare-row">
-                <div class="compare-cell cell-label">Sécurité &amp; Monitoring</div>
-                <div class="compare-cell cell-classic"><i class="fas fa-times ico-no"></i>Protocoles mutualisés standard — pas d'unité dédiée à la cybersécurité nationale</div>
-                <div class="compare-cell cell-gaki"><i class="fas fa-check ico-ok"></i>Unité de Souveraineté dédiée + chiffrement AES-256 + NOC 24/7</div>
-            </div>
-            <div class="compare-row">
-                <div class="compare-cell cell-label">Positionnement Stratégique</div>
-                <div class="compare-cell cell-classic"><i class="fas fa-times ico-no"></i>Simple fournisseur d'accès — logique commerciale multinationale</div>
-                <div class="compare-cell cell-gaki"><i class="fas fa-check ico-ok"></i>Partenaire Stratégique d'Infrastructure pour l'autonomie numérique nationale</div>
-            </div>
+        <div class="faq reveal">
+            <details name="faq" open>
+                <summary>Qu'est-ce que GAKI Connect exactement&nbsp;?</summary>
+                <div class="faq-a"><p>GAKI Connect est l'opérateur de souveraineté numérique du Groupe GAKI. Nous opérons une infrastructure hybride de nouvelle génération combinant les technologies satellites GEO, LEO et la Bande L. Notre mission : fournir une connectivité critique, sécurisée et indépendante des réseaux terrestres classiques, avec une garantie de landing local intégral — vos données ne quittent jamais le sol national.</p></div>
+            </details>
+            <details name="faq">
+                <summary>En quoi votre solution est-elle plus résiliente que la fibre optique&nbsp;?</summary>
+                <div class="faq-a"><p>La fibre optique est vulnérable aux ruptures de câbles sous-marins et aux incidents de génie civil. Notre architecture satellitaire multi-orbite assure la continuité de service : en cas de défaillance d'un segment, le basculement automatique vers une autre orbite garantit une disponibilité de 99,99&nbsp;%. C'est ce qui fait de GAKI Connect le partenaire des infrastructures critiques qui ne peuvent se permettre aucune interruption.</p></div>
+            </details>
+            <details name="faq">
+                <summary>Comment garantissez-vous que les données restent au Sénégal&nbsp;?</summary>
+                <div class="faq-a"><p>Grâce à nos protocoles de landing local, l'intégralité du trafic de nos clients est acheminée directement vers nos infrastructures basées à Dakar. Les flux ne transitent par aucun nœud international non contrôlé. Notre unité de veille assure une supervision permanente : vos données restent sous juridiction nationale.</p></div>
+            </details>
+            <details name="faq">
+                <summary>Vos solutions sont-elles adaptées au secteur maritime&nbsp;?</summary>
+                <div class="faq-a"><p>Oui. Avec la technologie NexusWave, GAKI Connect offre en haute mer une connectivité haut débit comparable à une connexion terrestre. Nous accompagnons la flotte nationale (COSAMA) et les acteurs industriels maritimes pour transformer leurs navires en bureaux flottants connectés et sécurisés. Notre couverture s'étend aux eaux territoriales et aux axes stratégiques de l'Atlantique Ouest.</p></div>
+            </details>
+            <details name="faq">
+                <summary>Quel accompagnement proposez-vous&nbsp;?</summary>
+                <div class="faq-a"><p>Chaque déploiement est précédé d'un audit technique approfondi. Nous assurons l'installation, la configuration et une supervision 24&nbsp;h/24 et 7&nbsp;j/7 depuis notre Network Operations Center (NOC) à Dakar. Nos clients bénéficient d'un support local et d'une expertise en cybersécurité dédiée à leurs enjeux.</p></div>
+            </details>
         </div>
     </div>
 </section>
 
-<!-- ================================
-     5c. FAQ
-================================ -->
-<section id="faq" class="cx-section cx-section-alt">
-    <div class="cx-container animate-on-scroll">
-        <span class="cx-section-badge"><i class="fas fa-question-circle"></i> FAQ</span>
-        <h2>Questions <span>Fréquentes</span></h2>
-        <div class="cx-divider"></div>
+<!-- ================= 7. ÉTUDE TECHNIQUE ================= -->
+<section id="institution" class="sec sec-contact">
+    <div class="wrap">
+        <header class="sec-head reveal">
+            <p class="eyebrow eyebrow-crimson" data-decode>Partenariats stratégiques</p>
+            <h2 data-scan>Demander une <em>étude technique</em></h2>
+            <p class="sec-intro">Décrivez votre projet de connectivité. Nos ingénieurs analysent vos contraintes opérationnelles et vous proposent une architecture sur mesure sous 48&nbsp;h. L'étude est gratuite.</p>
+        </header>
 
-        <div class="faq-grid">
-            <div class="faq-item">
-                <button class="faq-q" onclick="toggleFaq(this)">
-                    <span>Qu'est-ce que Gaki Connect exactement ?</span>
-                    <span class="faq-ico"><i class="fas fa-plus"></i></span>
-                </button>
-                <div class="faq-a">
-                    <p>Gaki Connect est l'opérateur de souveraineté numérique du Groupe Gaki. Nous opérons une infrastructure hybride de nouvelle génération combinant les technologies satellites GEO, LEO et la Bande L. Notre mission est de fournir une connectivité critique, sécurisée et totalement indépendante des réseaux terrestres classiques, avec une garantie de « Landing Local » intégral — vos données ne quittent jamais le sol national.</p>
+        <div class="contact reveal">
+            <form id="b2bForm" class="brief" novalidate>
+                <div class="signal" aria-live="polite">
+                    <span class="signal-bars" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+                    <span class="signal-label">Qualité du signal : <strong id="signalText">en attente</strong></span>
                 </div>
-            </div>
-            <div class="faq-item">
-                <button class="faq-q" onclick="toggleFaq(this)">
-                    <span>En quoi votre solution est-elle plus résiliente que la fibre optique ?</span>
-                    <span class="faq-ico"><i class="fas fa-plus"></i></span>
-                </button>
-                <div class="faq-a">
-                    <p>Contrairement à la fibre optique, vulnérable aux ruptures de câbles sous-marins ou aux incidents de génie civil, notre architecture satellitaire multi-orbite assure une continuité de service absolue. En cas de défaillance d'un segment, le basculement automatique vers une autre orbite garantit une disponibilité de 99,99%, faisant de Gaki Connect le partenaire idéal pour les infrastructures critiques qui ne peuvent se permettre aucune interruption.</p>
-                </div>
-            </div>
-            <div class="faq-item">
-                <button class="faq-q" onclick="toggleFaq(this)">
-                    <span>Comment garantissez-vous que les données restent au Sénégal ?</span>
-                    <span class="faq-ico"><i class="fas fa-plus"></i></span>
-                </button>
-                <div class="faq-a">
-                    <p>La souveraineté est au cœur de notre ingénierie. Grâce à nos protocoles de « Landing Local », l'intégralité du trafic de nos clients est acheminée directement vers nos infrastructures basées à Dakar. Les flux ne transitent par aucun nœud international non contrôlé. Notre Unité de Veille assure une supervision permanente, garantissant que vos données restent sous juridiction nationale et sous protection souveraine.</p>
-                </div>
-            </div>
-            <div class="faq-item">
-                <button class="faq-q" onclick="toggleFaq(this)">
-                    <span>Vos solutions sont-elles adaptées au secteur maritime ?</span>
-                    <span class="faq-ico"><i class="fas fa-plus"></i></span>
-                </button>
-                <div class="faq-a">
-                    <p>Absolument. Grâce à la technologie NexusWave, Gaki Connect offre une connectivité haut débit en haute mer comparable à une connexion terrestre. Nous accompagnons la flotte nationale (COSAMA) et les acteurs industriels maritimes pour transformer leurs navires en bureaux flottants connectés et sécurisés. Notre couverture s'étend aux eaux territoriales et aux axes stratégiques de l'Atlantique Ouest.</p>
-                </div>
-            </div>
-            <div class="faq-item">
-                <button class="faq-q" onclick="toggleFaq(this)">
-                    <span>Quel est l'accompagnement proposé par Gaki Connect ?</span>
-                    <span class="faq-ico"><i class="fas fa-plus"></i></span>
-                </button>
-                <div class="faq-a">
-                    <p>Nous ne sommes pas un simple fournisseur, mais un partenaire d'infrastructure. Chaque déploiement est précédé d'un audit technique approfondi. Nous assurons l'installation, la configuration et une supervision 24h/24 et 7j/7 via notre Network Operations Center (NOC) à Dakar. Nos clients bénéficient d'un support d'élite local et d'une expertise en cybersécurité entièrement dédiée à leurs enjeux.</p>
-                </div>
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- ================================
-     6. ESPACE INSTITUTIONNEL
-================================ -->
-<section id="institution" class="cx-section institution-section-wrap">
-    <div class="cx-container animate-on-scroll">
-        <span class="cx-section-badge gold-badge"><i class="fas fa-landmark"></i> Partenariats Stratégiques</span>
-        <h2>Partenariats &amp; <span class="gold">Solutions Stratégiques</span></h2>
-        <div class="cx-divider gold"></div>
-        <p class="cx-section-intro">
-            Unissons nos expertises pour bâtir l'infrastructure numérique de demain. Gaki Connect accompagne les acteurs publics et privés dans leurs défis de connectivité les plus complexes.
-        </p>
-
-        <div class="institution-layout">
-            <!-- Formulaire de contact B2B -->
-            <div class="eligibility-module">
-                <div class="form-header">
-                    <div class="form-header-icon"><i class="fas fa-paper-plane"></i></div>
-                    <div class="form-header-text">
-                        <div class="form-header-badge"><i class="fas fa-circle-check" style="font-size:0.6rem"></i> Étude Gratuite · Réponse 48h</div>
-                        <h3>Demander une Étude Technique</h3>
+                <div class="brief-grid">
+                    <div class="field">
+                        <label for="cf-name">Nom &amp; prénom <span class="req" aria-hidden="true">*</span></label>
+                        <input id="cf-name" name="nom" type="text" autocomplete="name" placeholder="Ibrahima Diallo" required>
+                    </div>
+                    <div class="field">
+                        <label for="cf-org">Organisation <span class="req" aria-hidden="true">*</span></label>
+                        <input id="cf-org" name="organisation" type="text" autocomplete="organization" placeholder="Ministère, entreprise, institution…" required>
+                    </div>
+                    <div class="field">
+                        <label for="cf-email">Email professionnel <span class="req" aria-hidden="true">*</span></label>
+                        <input id="cf-email" name="email" type="email" autocomplete="email" placeholder="contact@institution.sn" required>
+                    </div>
+                    <div class="field">
+                        <label for="cf-phone">Téléphone</label>
+                        <input id="cf-phone" name="telephone" type="tel" autocomplete="tel" placeholder="+221 7X XXX XX XX">
+                    </div>
+                    <div class="field field-full">
+                        <label for="cf-sector">Secteur d'activité <span class="req" aria-hidden="true">*</span></label>
+                        <select id="cf-sector" name="secteur" required>
+                            <option value="">Sélectionnez votre secteur</option>
+                            <option>État / Institution publique</option>
+                            <option>Défense &amp; Sécurité nationale</option>
+                            <option>Maritime &amp; Pêche industrielle</option>
+                            <option>Industrie &amp; Mines</option>
+                            <option>Télécoms &amp; Médias</option>
+                            <option>Santé &amp; Éducation</option>
+                            <option>Autre</option>
+                        </select>
+                    </div>
+                    <div class="field field-full">
+                        <label for="cf-need">Votre besoin en connectivité <span class="req" aria-hidden="true">*</span></label>
+                        <textarea id="cf-need" name="besoin" rows="5" placeholder="Zone géographique, nombre de sites, débit attendu, exigences de sécurité…" required></textarea>
                     </div>
                 </div>
-                <p style="margin-bottom:1.5rem">Décrivez votre projet de connectivité. Nos ingénieurs analysent vos contraintes opérationnelles et vous proposent une architecture sur mesure sous 48h.</p>
 
-                <form id="b2bForm" novalidate>
-                    <div class="contact-form-grid">
-                        <div class="cf-field">
-                            <label class="cf-label" for="cf-name">Nom &amp; Prénom <span class="cf-required">*</span></label>
-                            <input id="cf-name" name="nom" type="text" class="cf-input" placeholder="Ex : Ibrahima Diallo" required>
-                        </div>
-                        <div class="cf-field">
-                            <label class="cf-label" for="cf-org">Organisation <span class="cf-required">*</span></label>
-                            <input id="cf-org" name="organisation" type="text" class="cf-input" placeholder="Ministère, entreprise, institution…" required>
-                        </div>
-                        <div class="cf-field">
-                            <label class="cf-label" for="cf-email">Email professionnel <span class="cf-required">*</span></label>
-                            <input id="cf-email" name="email" type="email" class="cf-input" placeholder="contact@institution.sn" required>
-                        </div>
-                        <div class="cf-field">
-                            <label class="cf-label" for="cf-phone">Téléphone</label>
-                            <input id="cf-phone" name="telephone" type="tel" class="cf-input" placeholder="+221 7X XXX XX XX">
-                        </div>
-                        <div class="cf-field cf-full">
-                            <label class="cf-label" for="cf-sector">Secteur d'activité <span class="cf-required">*</span></label>
-                            <select id="cf-sector" name="secteur" class="cf-input cf-select" required>
-                                <option value="">— Sélectionnez votre secteur —</option>
-                                <option>État / Institution publique</option>
-                                <option>Défense &amp; Sécurité nationale</option>
-                                <option>Maritime &amp; Pêche industrielle</option>
-                                <option>Industrie &amp; Mines</option>
-                                <option>Télécoms &amp; Médias</option>
-                                <option>Santé &amp; Éducation</option>
-                                <option>Autre</option>
-                            </select>
-                        </div>
-                        <div class="cf-field cf-full">
-                            <label class="cf-label" for="cf-need">Votre besoin en connectivité <span class="cf-required">*</span></label>
-                            <textarea id="cf-need" name="besoin" class="cf-input cf-textarea" placeholder="Zone géographique, nombre de sites, contraintes de débit, exigences de sécurité…" rows="4" required></textarea>
-                        </div>
-                    </div>
+                <div id="b2bFormMsg" class="form-msg" role="status" aria-live="polite" hidden></div>
 
-                    <div id="b2bFormMsg" class="cf-form-msg" style="display:none"></div>
-
-                    <button type="submit" id="b2bSubmitBtn" class="elig-btn" style="margin-top:1.25rem;width:100%">
-                        <i class="fas fa-paper-plane" id="b2bBtnIcon"></i>
-                        <span id="b2bBtnText">Envoyer ma Demande</span>
+                <div class="brief-foot">
+                    <button type="submit" id="b2bSubmitBtn" class="btn btn-primary btn-wide">
+                        <span id="b2bBtnText">Envoyer ma demande</span>
                     </button>
-                </form>
-
-                <p style="font-size:0.72rem;color:var(--cx-muted);margin-top:1rem;text-align:center">
-                    <i class="fas fa-lock" style="color:var(--cx-blue);margin-right:.3rem"></i>Données confidentielles · Réponse sous 48h par notre équipe technique
-                </p>
-            </div>
-
-            <!-- Partenariats -->
-            <div class="partner-panel">
-                <div class="partner-panel-badge"><i class="fas fa-shield-halved" style="font-size:0.6rem"></i> Accès Grands Comptes &amp; Institutionnel</div>
-                <h3>Partenariats Institutionnels &amp; Grands Comptes</h3>
-                <p class="partner-intro">Gaki Connect s'adresse aux structures exigeant une résilience absolue et une souveraineté totale de leurs échanges. Contactez notre direction stratégique pour une solution sur mesure.</p>
-
-                <div class="partner-types">
-                    <div class="partner-type-card">
-                        <div class="pt-icon pi-etat"><i class="fas fa-landmark"></i></div>
-                        <div>
-                            <strong>États &amp; Institutions Publiques</strong>
-                            <span>Garantie de souveraineté numérique, conformité ARTP et sécurisation des services publics sans transit international.</span>
-                        </div>
-                    </div>
-                    <div class="partner-type-card">
-                        <div class="pt-icon pi-defense"><i class="fas fa-shield-halved"></i></div>
-                        <div>
-                            <strong>Défense &amp; Sécurité Nationale</strong>
-                            <span>Infrastructures critiques dédiées, chiffrement de grade militaire et couverture totale des eaux territoriales.</span>
-                        </div>
-                    </div>
-                    <div class="partner-type-card">
-                        <div class="pt-icon pi-industry"><i class="fas fa-industry"></i></div>
-                        <div>
-                            <strong>Entreprises &amp; Industries Critiques</strong>
-                            <span>SLA de 99,99%, bande passante garantie et support d'élite 24/7 pour les secteurs miniers, maritimes et bancaires.</span>
-                        </div>
-                    </div>
+                    <p class="brief-note">Données confidentielles · Réponse sous 48&nbsp;h par notre équipe technique</p>
                 </div>
+            </form>
 
-                <a href="index.html#contact" class="btn-partner">
-                    <i class="fas fa-handshake"></i> Contacter la Direction Stratégique
-                </a>
-            </div>
-        </div>
-
-        <!-- Pôles d'intervention -->
-        <div class="animate-on-scroll" style="margin-top:4.5rem;">
-            <p class="steps-label poles-section-label"><i class="fas fa-crosshairs" style="margin-right:.4rem"></i>LES PÔLES D'INTERVENTION</p>
-            <div class="poles-grid">
-                <div class="pole-card">
-                    <div class="pole-card-icon"><i class="fas fa-flag"></i></div>
-                    <h4>États &amp; Institutions Publiques</h4>
-                    <p>Garantie de souveraineté numérique, conformité aux régulations nationales (ARTP) et sécurisation des services publics sans transit international.</p>
+            <aside class="desk" aria-labelledby="deskTitle">
+                <p class="tag tag-crimson">Grands comptes &amp; institutionnel</p>
+                <h3 id="deskTitle">Pour qui&nbsp;?</h3>
+                <p class="desk-intro">GAKI Connect s'adresse aux structures qui exigent une résilience absolue et la souveraineté totale de leurs échanges.</p>
+                <ul class="desk-list">
+                    <li>
+                        <strong>États &amp; institutions publiques</strong>
+                        <span>Souveraineté numérique, conformité ARTP, services publics sans transit international.</span>
+                    </li>
+                    <li>
+                        <strong>Défense &amp; sécurité nationale</strong>
+                        <span>Infrastructures dédiées, chiffrement de grade militaire, couverture des eaux territoriales.</span>
+                    </li>
+                    <li>
+                        <strong>Entreprises &amp; industries critiques</strong>
+                        <span>SLA de 99,99&nbsp;%, bande passante garantie et support 24/7 pour les secteurs miniers, maritimes et bancaires.</span>
+                    </li>
+                </ul>
+                <div class="desk-direct">
+                    <p class="desk-direct-label">Direction stratégique</p>
+                    <a href="tel:+221762913121">+221 76 291 31 21</a>
+                    <a href="mailto:gakigroup@outlook.com">gakigroup@outlook.com</a>
                 </div>
-                <div class="pole-card">
-                    <div class="pole-card-icon"><i class="fas fa-shield-halved"></i></div>
-                    <h4>Défense &amp; Sécurité Nationale</h4>
-                    <p>Infrastructures critiques dédiées, chiffrement de grade militaire et couverture totale des eaux territoriales pour la sécurisation des frontières.</p>
-                </div>
-                <div class="pole-card">
-                    <div class="pole-card-icon"><i class="fas fa-industry"></i></div>
-                    <h4>Entreprises &amp; Industries Critiques</h4>
-                    <p>SLA de 99,99%, bande passante garantie et support d'élite 24/7 pour les secteurs miniers, maritimes et bancaires ne tolérant aucune interruption.</p>
-                </div>
-            </div>
-            <div style="text-align:center">
-                <a href="index.html#contact" class="btn-cx-strategic">
-                    <i class="fas fa-satellite-dish"></i> Contacter la Direction Stratégique
-                </a>
-            </div>
+            </aside>
         </div>
     </div>
 </section>
 
 </main>
 
-<!-- ================================
-     FOOTER
-================================ -->
-<footer class="footer-main pt-16 pb-8 px-4">
-    <div class="max-w-6xl mx-auto">
+<!-- ================= FOOTER ================= -->
+<footer class="footer">
+    <div class="wrap"><p class="footer-mark" aria-hidden="true" data-fill data-fit><span>GAKI CONNECT</span></p></div>
+    <div class="wrap">
         <div class="footer-grid">
-            <div>
-                <div class="flex items-center mb-5">
-                    <img src="images/logo.jpeg" alt="GAKI GROUP" class="w-10 h-10 rounded-full mr-3 object-contain border-2 border-white border-opacity-20">
-                    <span style="font-family:'Montserrat',sans-serif;font-weight:800;font-size:1.1rem;letter-spacing:0.05em;color:#fff;text-transform:uppercase;">GAKI GROUP</span>
-                </div>
-                <p class="text-gray-400 text-sm leading-relaxed mb-5">
-                    Hub de l'excellence africaine basé à Dakar-Plateau, œuvrant pour la souveraineté et la prospérité du continent.
-                </p>
-                <div class="flex space-x-3">
-                    <a href="#" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                    <a href="#" class="social-btn" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
-                    <a href="https://wa.me/221762913121" target="_blank" rel="noopener" class="social-btn" aria-label="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+            <div class="footer-brand">
+                <a href="index.html" class="nav-brand">
+                    <img src="images/logo.jpeg" alt="" width="34" height="34">
+                    <span>GAKI GROUP</span>
+                </a>
+                <p>Hub de l'excellence africaine basé à Dakar-Plateau, œuvrant pour la souveraineté et la prospérité du continent.</p>
+                <div class="footer-social">
+                    <a href="#" aria-label="LinkedIn"><i class="fab fa-linkedin-in" aria-hidden="true"></i></a>
+                    <a href="#" aria-label="Twitter"><i class="fab fa-twitter" aria-hidden="true"></i></a>
+                    <a href="https://wa.me/221762913121" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="fab fa-whatsapp" aria-hidden="true"></i></a>
                 </div>
             </div>
             <div>
                 <h4 class="footer-title">GAKI Connect</h4>
-                <ul class="space-y-2 text-sm text-gray-400">
-                    <li><a href="#vision" class="footer-link"><i class="fas fa-angle-right mr-2" style="color:var(--cx-blue)"></i>Vision &amp; Mission</a></li>
-                    <li><a href="#nexuswave" class="footer-link"><i class="fas fa-angle-right mr-2" style="color:var(--cx-blue)"></i>Infrastructure NexusWave</a></li>
-                    <li><a href="#souverainete" class="footer-link"><i class="fas fa-angle-right mr-2" style="color:var(--cx-blue)"></i>Souveraineté &amp; Cyber-Défense</a></li>
-                    <li><a href="#roadmap" class="footer-link"><i class="fas fa-angle-right mr-2" style="color:var(--cx-blue)"></i>Partenaires</a></li>
-                    <li><a href="#comparison" class="footer-link"><i class="fas fa-angle-right mr-2" style="color:var(--cx-blue)"></i>Comparatif</a></li>
-                    <li><a href="#faq" class="footer-link"><i class="fas fa-angle-right mr-2" style="color:var(--cx-blue)"></i>FAQ</a></li>
-                    <li><a href="#institution" class="footer-link"><i class="fas fa-angle-right mr-2" style="color:var(--cx-blue)"></i>Espace Institutionnel</a></li>
+                <ul class="footer-links">
+                    <li><a href="#vision">Vision &amp; mission</a></li>
+                    <li><a href="#nexuswave">Solutions &amp; NexusWave</a></li>
+                    <li><a href="#souverainete">Souveraineté</a></li>
+                    <li><a href="#roadmap">Partenaires</a></li>
+                    <li><a href="#comparison">Comparatif</a></li>
+                    <li><a href="#faq">FAQ</a></li>
+                    <li><a href="#institution">Étude technique</a></li>
                 </ul>
             </div>
             <div>
                 <h4 class="footer-title">Contact</h4>
-                <ul class="space-y-3 text-sm text-gray-400">
-                    <li class="flex items-start gap-3">
-                        <i class="fas fa-map-marker-alt mt-1" style="color:var(--cx-gold)"></i>
-                        <span>3 Rue Béranger Féraud<br>10200 Dakar-Plateau, Sénégal</span>
-                    </li>
-                    <li class="flex items-center gap-3">
-                        <i class="fas fa-phone" style="color:var(--cx-gold)"></i>
-                        <a href="tel:+221762913121" class="footer-link" style="color:#9CA3AF;">+221 76 291 31 21</a>
-                    </li>
-                    <li class="flex items-center gap-3">
-                        <i class="fas fa-envelope" style="color:var(--cx-gold)"></i>
-                        <a href="mailto:gakigroup@outlook.com" class="footer-link" style="color:#9CA3AF;">gakigroup@outlook.com</a>
-                    </li>
+                <ul class="footer-links footer-contact">
+                    <li>3 Rue Béranger Féraud<br>10200 Dakar-Plateau, Sénégal</li>
+                    <li><a href="tel:+221762913121">+221 76 291 31 21</a></li>
+                    <li><a href="mailto:gakigroup@outlook.com">gakigroup@outlook.com</a></li>
+                    <li><a href="index.html" class="footer-back" data-transition="GAKI GROUP" data-transition-label="Retour au groupe">← Retour à l'accueil GAKI GROUP</a></li>
                 </ul>
-                <div class="mt-6">
-                    <a href="index.html" class="footer-link text-sm" style="color:#9CA3AF;">
-                        <i class="fas fa-arrow-left mr-2" style="color:var(--cx-gold)"></i>Retour à l'accueil GAKI GROUP
-                    </a>
-                </div>
             </div>
         </div>
         <div class="footer-bottom">
-            <p class="text-gray-500 text-sm">© 2026 GAKI GROUP / GAKI Connect – Tous droits réservés</p>
-            <div class="flex gap-5 text-sm">
-                <a href="#" class="text-gray-500 hover:text-white transition-colors">Confidentialité</a>
-                <a href="#" class="text-gray-500 hover:text-white transition-colors">Mentions légales</a>
+            <p>© 2026 GAKI GROUP / GAKI Connect — Tous droits réservés</p>
+            <div>
+                <a href="#">Confidentialité</a>
+                <a href="#">Mentions légales</a>
             </div>
         </div>
     </div>
 </footer>
 
-<!-- WhatsApp Float -->
-<a href="https://wa.me/221762913121" target="_blank" rel="noopener noreferrer" class="whatsapp-float" title="WhatsApp">
-    <i class="fab fa-whatsapp"></i>
+<a href="https://wa.me/221762913121" target="_blank" rel="noopener noreferrer" class="wa-float" aria-label="Écrire sur WhatsApp">
+    <i class="fab fa-whatsapp" aria-hidden="true"></i>
 </a>
 
-<script src="Code/script.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+<script src="Code/gaki-core.js"></script>
 <script src="Code/connect-script.js"></script>
+<script type="module" src="Code/connect-globe.js"></script>
 </body>
 </html>
